@@ -1,0 +1,19 @@
+{
+  "skill": "legal-writing-Luanzhaoan-civil-evidence",
+  "version": "0.1.0",
+  "source_book": "《律师文书写作技能与范例》第四版 栾兆安",
+  "darwin_compatible": true,
+  "test_cases": [
+    {"id":"should-trigger-01","type":"should_trigger","prompt":"对方控制着一份关键书证，我拿不到，帮我写一份申请法院调查收集证据的申请书。","expected_behavior":"应激活 legal-writing-Luanzhaoan-civil-evidence","notes":"典型调查取证场景，因客观原因不能自行收集"},
+    {"id":"should-trigger-02","type":"should_trigger","prompt":"举证期限快到了，我还缺一份关键证据没拿到，帮我写延长举证期限申请书。","expected_behavior":"应激活 legal-writing-Luanzhaoan-civil-evidence","notes":"举证期限内提供证据确有困难，申请延长"},
+    {"id":"should-trigger-03","type":"should_trigger","prompt":"这份电子数据再不保全就要被对方删掉了，帮我写一份证据保全申请书。","expected_behavior":"应激活 legal-writing-Luanzhaoan-civil-evidence","notes":"证据可能灭失，证据保全（注意不是财产保全）"},
+    {"id":"should-trigger-04","type":"should_trigger","prompt":"有个证人目睹了事故发生，帮我写通知证人出庭作证申请书。","expected_behavior":"应激活 legal-writing-Luanzhaoan-civil-evidence","notes":"通知证人出庭作证，属本章文书"},
+    {"id":"should-trigger-05","type":"should_trigger","prompt":"对鉴定意见有异议，鉴定人经法院通知却拒不出庭，我要申请返还鉴定费用。","expected_behavior":"应激活 legal-writing-Luanzhaoan-civil-evidence","notes":"返还鉴定费用申请书，民诉法第78条"},
+    {"id":"should-not-trigger-01","type":"should_not_trigger","prompt":"诉前我想冻结对方的银行账户，防止他转移财产，帮我写财产保全申请书。","expected_behavior":"不应激活本技能，应激活 legal-writing-Luanzhaoan-civil-preservation","notes":"跨技能诱饵：财产保全（冻结账户）非证据保全"},
+    {"id":"should-not-trigger-02","type":"should_not_trigger","prompt":"对法院的管辖权有异议，帮我写一份管辖权异议申请书。","expected_behavior":"不应激活本技能，应激活 legal-writing-Luanzhaoan-procedure-app","notes":"管辖异议属程序性申请，非证据调查与鉴定类"},
+    {"id":"should-not-trigger-03","type":"should_not_trigger","prompt":"我想增加诉讼请求金额，帮我写份变更诉讼请求的申请书。","expected_behavior":"不应激活本技能，应激活 legal-writing-Luanzhaoan-civil-procedure-motion","notes":"诉请变动属程序推进，非证据环节"},
+    {"id":"edge-01","type":"edge_case","prompt":"证据可能灭失，我想在起诉前就先申请保全证据，但还没立案。","expected_behavior":"仍应激活本技能（诉前证据保全），并提示向证据所在地/被申请人住所地/有管辖权法院申请且可能需提供担保","notes":"诉前证据保全属本章覆盖，注意与财产保全区分"}
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "5 should_trigger + 3 should_not_trigger（含≥1 跨技能诱饵指向 civil-preservation）+ 1 edge_case。"
+}

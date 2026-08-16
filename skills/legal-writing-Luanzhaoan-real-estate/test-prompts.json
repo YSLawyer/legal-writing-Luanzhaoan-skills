@@ -1,0 +1,59 @@
+{
+  "skill": "legal-writing-Luanzhaoan-real-estate",
+  "version": "0.1.0",
+  "source_book": "《律师文书写作技能与范例》第四版 栾兆安",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "杨律，客户要把名下一套二手房卖给别人，帮我起草一份房屋买卖合同。",
+      "expected_behavior": "应激活 legal-writing-Luanzhaoan-real-estate",
+      "notes": "典型不动产买卖，标的为房屋。"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "我租了个商铺做经营，想拟一份房屋租赁合同，注意转租和维修条款。",
+      "expected_behavior": "应激活 legal-writing-Luanzhaoan-real-estate",
+      "notes": "商铺属房屋，租赁仍归本技能。"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "我们公司一块地要和政府签国有土地使用权出让合同，你帮忙审一下条款。",
+      "expected_behavior": "应激活 legal-writing-Luanzhaoan-real-estate",
+      "notes": "建设用地使用权出让，专属不动产文书。"
+    },
+    {
+      "id": "should-trigger-04",
+      "type": "should_trigger",
+      "prompt": "客户房子被征收了，想让我帮他拟一份房屋征收与补偿安置协议。",
+      "expected_behavior": "应激活 legal-writing-Luanzhaoan-real-estate",
+      "notes": "征收补偿协议，依据《国有土地上房屋征收与补偿条例》。"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "帮我写个普通设备买卖合同，把我们厂里的机床卖给另一家公司。",
+      "expected_behavior": "不应激活本技能，应激活 legal-writing-Luanzhaoan-commerce-contracts-1",
+      "notes": "跨技能混淆诱饵：标的物为动产设备，非房屋/土地。"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "起草一份一般货物分期付款买卖合同，买方买一批办公耗材。",
+      "expected_behavior": "不应激活本技能，应激活 legal-writing-Luanzhaoan-commerce-contracts-1",
+      "notes": "普通货物买卖，与不动产无关。"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "客户想转让一个人防车位的使用权，这算房屋买卖还是别的？",
+      "expected_behavior": "判断标的属性：车位使用权转让涉及不动产用益，应激活本技能并提示登记/权属边界；若仅为动产车位则转 commerce-contracts-1",
+      "notes": "边界模糊场景，需先识别标的为不动产相关再激活。"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "含 4 should_trigger + 2 should_not_trigger（含 1 条指向 commerce-contracts-1 的跨技能诱饵）+ 1 edge_case，满足最低要求。"
+}

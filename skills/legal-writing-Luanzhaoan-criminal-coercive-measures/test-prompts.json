@@ -1,0 +1,18 @@
+{
+  "skill": "legal-writing-Luanzhaoan-criminal-coercive-measures",
+  "version": "0.1.0",
+  "source_book": "《律师文书写作技能与范例》第四版 栾兆安",
+  "darwin_compatible": true,
+  "test_cases": [
+    {"id":"should-trigger-01","type":"should_trigger","prompt":"客户是诈骗案的被害人，向公安报案后公安作出了不予立案决定，客户不服，帮我写一份向检察院请求立案监督的请求书。","expected_behavior":"应激活 legal-writing-Luanzhaoan-criminal-coercive-measures","notes":"立案监督请求书典型场景"},
+    {"id":"should-trigger-02","type":"should_trigger","prompt":"犯罪嫌疑人因涉嫌职务侵占被批准逮捕羁押，其家属委托我申请取保候审，帮我写取保候审申请书，保证方式是保证金。","expected_behavior":"应激活 legal-writing-Luanzhaoan-criminal-coercive-measures","notes":"取保候审申请书，含保证方式要件"},
+    {"id":"should-trigger-03","type":"should_trigger","prompt":"当事人被刑事拘留已经超过法定期限还没批捕，作为辩护律师，帮我写解除强制措施申请书。","expected_behavior":"应激活 legal-writing-Luanzhaoan-criminal-coercive-measures","notes":"解除强制措施申请书，超期情形"},
+    {"id":"should-trigger-04","type":"should_trigger","prompt":"被害人对检察院作出的不起诉决定不服，想在7日内向上一级检察院申诉，帮我写不服不起诉决定申诉书。","expected_behavior":"应激活 legal-writing-Luanzhaoan-criminal-coercive-measures","notes":"不服不起诉决定申诉书典型场景"},
+    {"id":"should-not-trigger-01","type":"should_not_trigger","prompt":"审判阶段我方申请审判长回避，帮我写回避申请书。","expected_behavior":"不应激活本技能，应激活 legal-writing-Luanzhaoan-criminal-procedure","notes":"跨技能混淆诱饵：回避申请属程序与证据申请，非强制措施/检察监督"},
+    {"id":"should-not-trigger-02","type":"should_not_trigger","prompt":"对方构成诽谤罪但公安说不属于公诉范围，客户决定自己向法院提起刑事自诉，帮我写刑事自诉状。","expected_behavior":"不应激活本技能，应激活 legal-writing-Luanzhaoan-criminal-prosecution","notes":"跨技能混淆诱饵：自诉启动 vs 强制措施/检察监督"},
+    {"id":"should-not-trigger-03","type":"should_not_trigger","prompt":"当事人对一审判决不服，要在法定期限内上诉，帮我写刑事上诉状。","expected_behavior":"不应激活本技能，应激活 legal-writing-Luanzhaoan-criminal-appeal-defense","notes":"跨技能混淆诱饵：对法院裁判的审级救济 vs 对检察院决定的申诉"},
+    {"id":"edge-01","type":"edge_case","prompt":"被害人收到检察院的不起诉决定书，既想申诉又考虑直接向法院起诉，问律师到底该写申诉书还是自诉状。","expected_behavior":"先确认救济路径：若选择向上一级检察院申诉则用本技能（不服不起诉决定申诉书）；若选择不经申诉直接向法院起诉则转自诉（legal-writing-Luanzhaoan-criminal-prosecution），并提示被害人享有不经申诉直接起诉的权利","notes":"被害人救济路径选择是本技能与 criminal-prosecution 的交界，需先澄清路径再定文书"}
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "4 should_trigger + 3 should_not_trigger（含≥1 跨技能诱饵指向 criminal-procedure / criminal-prosecution / criminal-appeal-defense）+ 1 edge_case。"
+}

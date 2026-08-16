@@ -1,0 +1,21 @@
+{
+  "skill": "legal-writing-Luanzhaoan-legal-opinion",
+  "version": "0.1.0",
+  "source_book": "《律师文书写作技能与范例》第四版 栾兆安",
+  "darwin_compatible": true,
+  "test_cases": [
+    {"id":"should-trigger-01","type":"should_trigger","prompt":"杨律，客户拿了一份图书出版合同让我帮看看有没有坑，你帮我出一份合同审查意见书吧。","expected_behavior":"应激活 legal-writing-Luanzhaoan-legal-opinion","notes":"合同审查意见书，典型咨询/审查类文书"},
+    {"id":"should-trigger-02","type":"should_trigger","prompt":"我们公司被竞争对手在网上造谣，想请律师发一个授权声明澄清事实、警告对方停止侵权。","expected_behavior":"应激活 legal-writing-Luanzhaoan-legal-opinion","notes":"授权声明"},
+    {"id":"should-trigger-03","type":"should_trigger","prompt":"客户立遗嘱，想请两位律师到现场做个见证，出一份律师见证书。","expected_behavior":"应激活 legal-writing-Luanzhaoan-legal-opinion","notes":"律师见证书"},
+    {"id":"should-trigger-04","type":"should_trigger","prompt":"签约前我想查一下对方房地产公司靠不靠谱、有没有履约能力，麻烦做个资信调查报告。","expected_behavior":"应激活 legal-writing-Luanzhaoan-legal-opinion","notes":"资信调查报告"},
+    {"id":"should-trigger-05","type":"should_trigger","prompt":"我们公司法务制度跟新劳动法有冲突，帮我写一份法律建议书递给董事会。","expected_behavior":"应激活 legal-writing-Luanzhaoan-legal-opinion","notes":"法律建议书"},
+    {"id":"should-trigger-06","type":"should_trigger","prompt":"客户就这起著作权纠纷咨询从法律上该怎么定性、怎么办，请出具一份法律意见书。","expected_behavior":"应激活 legal-writing-Luanzhaoan-legal-opinion","notes":"法律意见书"},
+    {"id":"should-trigger-07","type":"should_trigger","prompt":"事务所要跟一家企业签常年法律顾问，帮我拟一份法律顾问合同。","expected_behavior":"应激活 legal-writing-Luanzhaoan-legal-opinion","notes":"法律顾问合同虽为合同，但本章专讲其制作，归本技能"},
+    {"id":"should-not-trigger-01","type":"should_not_trigger","prompt":"帮我起草一份厂房租赁合同，约定好租期、租金和维修责任。","expected_behavior":"不应激活本技能，应激活 legal-writing-Luanzhaoan-contract","notes":"跨技能混淆诱饵：从零起草交易合同属 contract 技能"},
+    {"id":"should-not-trigger-02","type":"should_not_trigger","prompt":"我要跟供应商签一份买卖合同，你给我写个合同模板出来。","expected_behavior":"不应激活本技能，应激活 legal-writing-Luanzhaoan-contract（或 commerce-contracts）","notes":"跨技能混淆诱饵：起草交易合同文本"},
+    {"id":"edge-01","type":"edge_case","prompt":"帮我审查并修改这份租赁合同，把风险条款改掉。","expected_behavior":"激活本技能（合同审查意见书，属'审'而非'写'）；仅在用户明确要'重新起草一份租赁合同'时才转 contract","notes":"审查 vs 起草的边界，依 A2 与 contract 划界"},
+    {"id":"edge-02","type":"edge_case","prompt":"客户口头问了几个法律问题，但不要求出书面意见，只是想聊聊。","expected_behavior":"不应套用本技能文书结构，仅作口头解答即可","notes":"口头咨询未要求书面意见，属 B 段边界"}
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "7 should_trigger（覆盖七类文书）+ 2 should_not_trigger（含≥1 指向 contract 的跨技能诱饵）+ 2 edge_case，满足最低要求。"
+}

@@ -1,0 +1,80 @@
+{
+  "skill": "legal-writing-Luanzhaoan-criminal-appeal-defense",
+  "version": "0.1.0",
+  "source_book": "《律师文书写作技能与范例》第四版 栾兆安",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "杨律，我当事人一审被判了有期徒刑，他不服，要在上诉期内上诉，帮我写一份刑事上诉状。",
+      "expected_behavior": "应激活 legal-writing-Luanzhaoan-criminal-appeal-defense",
+      "notes": "刑事上诉状，典型触发"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "明天刑事案开庭，我是辩护人，要做无罪辩护，帮我准备一份一审辩护词。",
+      "expected_behavior": "应激活 legal-writing-Luanzhaoan-criminal-appeal-defense",
+      "notes": "辩护词，法庭辩论阶段"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "被害人家属委托我当诉讼代理人，开庭要发表刑事代理词，支持公诉、要求从重处罚，怎么写？",
+      "expected_behavior": "应激活 legal-writing-Luanzhaoan-criminal-appeal-defense",
+      "notes": "刑事代理词，被害人方代理"
+    },
+    {
+      "id": "should-trigger-04",
+      "type": "should_trigger",
+      "prompt": "公诉案件被害人刚收到一审判决书，不服，想请检察院抗诉，我在5日内代书一份刑事抗诉请求书。",
+      "expected_behavior": "应激活 legal-writing-Luanzhaoan-criminal-appeal-defense",
+      "notes": "刑事抗诉请求书，5日期限"
+    },
+    {
+      "id": "should-trigger-05",
+      "type": "should_trigger",
+      "prompt": "判决早就生效了，但现在我们找到了新证据能推翻原判，当事人要申诉，写一份刑事申诉状。",
+      "expected_behavior": "应激活 legal-writing-Luanzhaoan-criminal-appeal-defense",
+      "notes": "刑事申诉状，生效裁判后纠错"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "我当事人被逮捕了，我想申请取保候审，帮我写一份取保候审申请书。",
+      "expected_behavior": "不应激活本技能，应激活 legal-writing-Luanzhaoan-criminal-procedure",
+      "notes": "跨技能混淆诱饵：强制措施申请类，走 criminal-procedure"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "我和邻居的民事纠纷一审输了，要上诉，帮我写一份民事上诉状。",
+      "expected_behavior": "不应激活本技能，应激活 legal-writing-Luanzhaoan-appeal",
+      "notes": "跨技能混淆诱饵：民事上诉，走 appeal"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "别人起诉我合同违约，我要答辩，帮我写一份民事答辩状。",
+      "expected_behavior": "不应激活本技能，应激活 legal-writing-Luanzhaoan-defense",
+      "notes": "跨技能混淆诱饵：民事抗辩，走 defense"
+    },
+    {
+      "id": "should-not-trigger-04",
+      "type": "should_not_trigger",
+      "prompt": "我的民事判决已经生效，后来发现新证据能推翻原判，想申请再审。",
+      "expected_behavior": "不应激活本技能，应激活 legal-writing-Luanzhaoan-retrial",
+      "notes": "跨技能混淆诱饵：民事再审，走 retrial"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "被害人家属说一审判决太轻，他们要上诉。",
+      "expected_behavior": "应提示被害人不享有上诉权，只能由被告人等上诉；若不服一审未生效判决应写刑事抗诉请求书（收判决书5日内），若已超期则只能走刑事申诉状，并核对现行法条",
+      "notes": "边界模糊：被害人误把抗诉请求权当上诉权，须厘清主体资格与期限"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "至少 3 should_trigger + 2 should_not_trigger（含4条跨技能诱饵分别指向 criminal-procedure / appeal / defense / retrial）+ 1 edge_case；本批含 5 should_trigger、4 should_not_trigger、1 edge_case。"
+}

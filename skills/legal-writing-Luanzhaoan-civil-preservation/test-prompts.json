@@ -1,0 +1,19 @@
+{
+  "skill": "legal-writing-Luanzhaoan-civil-preservation",
+  "version": "0.1.0",
+  "source_book": "《律师文书写作技能与范例》第四版 栾兆安",
+  "darwin_compatible": true,
+  "test_cases": [
+    {"id":"should-trigger-01","type":"should_trigger","prompt":"案子刚立案，被告正在低价变卖名下房产，帮我写一份诉讼财产保全申请书，申请查封。","expected_behavior":"应激活 legal-writing-Luanzhaoan-civil-preservation","notes":"典型诉讼中财产保全场景"},
+    {"id":"should-trigger-02","type":"should_trigger","prompt":"还没起诉，对方已经卷款跑路，情况紧急，帮我写诉前财产保全申请书，我可以提供担保。","expected_behavior":"应激活 legal-writing-Luanzhaoan-civil-preservation","notes":"诉前保全，含担保要件"},
+    {"id":"should-trigger-03","type":"should_trigger","prompt":"追索劳动报酬的案子，工人半年没发工资、生活困难，帮我写先予执行申请书。","expected_behavior":"应激活 legal-writing-Luanzhaoan-civil-preservation","notes":"先予执行，追索劳动报酬属法定范围"},
+    {"id":"should-trigger-04","type":"should_trigger","prompt":"对方被冻结账户后提供了担保，法院该解除保全，帮我写解除保全申请书。","expected_behavior":"应激活 legal-writing-Luanzhaoan-civil-preservation","notes":"解除保全，被申请人提供担保情形"},
+    {"id":"should-trigger-05","type":"should_trigger","prompt":"法院驳回了我方的财产保全申请，我不服，帮我写复议申请书。","expected_behavior":"应激活 legal-writing-Luanzhaoan-civil-preservation","notes":"对保全裁定复议，属本章复议申请书"},
+    {"id":"should-not-trigger-01","type":"should_not_trigger","prompt":"对方可能销毁账本，帮我写一份证据保全申请书。","expected_behavior":"不应激活本技能，应激活 legal-writing-Luanzhaoan-civil-evidence","notes":"跨技能混淆诱饵：证据保全属证据类，非财产保全"},
+    {"id":"should-not-trigger-02","type":"should_not_trigger","prompt":"我对法院的管辖权有异议，帮我写管辖权异议申请书。","expected_behavior":"不应激活本技能，应激活 legal-writing-Luanzhaoan-procedure-app","notes":"跨技能混淆诱饵：管辖异议属程序事项"},
+    {"id":"should-not-trigger-03","type":"should_not_trigger","prompt":"判决已经生效，对方拒不履行，帮我写强制执行申请书。","expected_behavior":"不应激活本技能，应激活 legal-writing-Luanzhaoan-enforcement","notes":"跨技能混淆诱饵：生效裁判执行 vs 诉前/诉中保全"},
+    {"id":"edge-01","type":"edge_case","prompt":"法院驳回了我对陪审员的回避申请，我想对这个驳回回避申请的决定申请复议。","expected_behavior":"仍可激活本技能（复议申请书样式1），并提示核对现行民诉法回避与复议条款","notes":"首次回避申请属程序事项，但对驳回回避决定申请复议属本章复议申请书覆盖范围，属边界情形"}
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "至少 3 should_trigger + 2 should_not_trigger（含≥1 跨技能诱饵指向 civil-evidence / enforcement）+ 1 edge_case。"
+}

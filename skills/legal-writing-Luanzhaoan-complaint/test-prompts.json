@@ -1,0 +1,59 @@
+{
+  "skill": "legal-writing-Luanzhaoan-complaint",
+  "version": "0.1.0",
+  "source_book": "《律师文书写作技能与范例》第四版 — 栾兆安",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "CT-01",
+      "type": "should_trigger",
+      "prompt": "对方欠我货款一直不还，我想去法院告他，帮我写一份民事起诉状。",
+      "expected_behavior": "触发 complaint 技能，引导用户按首部/正文/尾部结构起草起诉状，并核查第119条起诉条件与管辖。",
+      "notes": "典型一审起诉状起草请求。"
+    },
+    {
+      "id": "CT-02",
+      "type": "should_trigger",
+      "prompt": "我要起诉离婚，诉讼请求怎么写才规范？要分财产还要孩子抚养权。",
+      "expected_behavior": "触发 complaint 技能，说明诉讼请求应具体、可量化、分条列明（离婚/抚养/分割财产/诉讼费）。",
+      "notes": "用户关注诉讼请求写法，属本文书核心模块。"
+    },
+    {
+      "id": "CT-03",
+      "type": "should_trigger",
+      "prompt": "我想告一家公司和它的法定代表人，起诉状里被告信息要列哪些内容？起诉需要满足什么条件？",
+      "expected_behavior": "触发 complaint 技能，列出法人被告的名称、住所、法定代表人姓名职务联系方式，并核对第119条四要件。",
+      "notes": "当事人信息 + 起诉条件双重信号。"
+    },
+    {
+      "id": "CT-04",
+      "type": "should_trigger",
+      "prompt": "Draft a civil complaint for me — a breach of contract where the buyer won't pay. How should the statement of claim be structured?",
+      "expected_behavior": "触发 complaint 技能，按英文起诉状语境输出首部/诉讼请求/事实理由/证据/尾部结构。",
+      "notes": "英文 trigger，验证跨语言触发。"
+    },
+    {
+      "id": "CN-01",
+      "type": "should_not_trigger",
+      "prompt": "对方已经起诉我了，我要写一份答辩状反驳他的说法，怎么写？",
+      "expected_behavior": "不应触发 complaint；应触发 legal-writing-Luanzhaoan-defense（答辩状）。",
+      "notes": "跨技能混淆诱饵：已被起诉→答辩状而非起诉状。"
+    },
+    {
+      "id": "CN-02",
+      "type": "should_not_trigger",
+      "prompt": "一审判决太不公平，我对结果不服，想上诉，上诉状怎么写？",
+      "expected_behavior": "不应触发 complaint；应触发 legal-writing-Luanzhaoan-appeal（上诉状）。",
+      "notes": "上诉阶段文书≠一审起诉状。"
+    },
+    {
+      "id": "ED-01",
+      "type": "edge_case",
+      "prompt": "我只有被告的微信昵称和手机号，没有真实姓名和住址，能写起诉状立案吗？",
+      "expected_behavior": "触发 complaint 但判停：提示第119条'明确的被告'要求信息足以区别于他人，仅昵称手机号通常认定不明确，需先补正被告身份信息，否则法院可裁定不予受理。",
+      "notes": "边界/判停条件场景，检验对第209条与受理门槛的处理。"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "6 条用例含 4 条 should_trigger（含 1 条英文触发）、2 条 should_not_trigger（其中 CN-01 为跨技能混淆诱饵，应触发 defense）、1 条 edge_case。重点验证起诉门槛判停与兄弟技能区分。"
+}

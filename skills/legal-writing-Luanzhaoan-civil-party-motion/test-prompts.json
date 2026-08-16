@@ -1,0 +1,23 @@
+{
+  "skill": "legal-writing-Luanzhaoan-civil-party-motion",
+  "version": "0.1.0",
+  "source_book": "《律师文书写作技能与范例》第四版 栾兆安",
+  "darwin_compatible": true,
+  "test_cases": [
+    {"id":"should-trigger-01","type":"should_trigger","prompt":"我是被告，原告起诉我赔偿损失，但其实是原告违约在先导致我受损，我要反诉他，帮我写民事反诉状。","expected_behavior":"应激活 legal-writing-Luanzhaoan-civil-party-motion","notes":"典型反诉场景，本诉被告以本诉原告为被告提出独立请求"},
+    {"id":"should-trigger-02","type":"should_trigger","prompt":"房屋买卖合同纠纷，卖房人的配偶是共同产权人却没被列为被告，帮我写追加必要共同诉讼当事人申请书。","expected_behavior":"应激活 legal-writing-Luanzhaoan-civil-party-motion","notes":"追加必要共同诉讼当事人，诉讼标的有共同利害关系"},
+    {"id":"should-trigger-03","type":"should_trigger","prompt":"我买了厂房，原房主和买方正在打合同效力官司，结果直接关系我的权利，我想以无独立请求权第三人申请参加诉讼。","expected_behavior":"应激活 legal-writing-Luanzhaoan-civil-party-motion","notes":"无独立请求权第三人参加诉讼"},
+    {"id":"should-trigger-04","type":"should_trigger","prompt":"合议庭的审判长是对方当事人的弟弟，帮我写回避申请书。","expected_behavior":"应激活 legal-writing-Luanzhaoan-civil-party-motion","notes":"申请审判人员回避，符合法定回避情形"},
+    {"id":"should-trigger-05","type":"should_trigger","prompt":"商业秘密侵权案，公开开庭会泄露关键技术秘密，帮我写不公开审理申请书。","expected_behavior":"应激活 legal-writing-Luanzhaoan-civil-party-motion","notes":"涉商业秘密案件申请不公开审理"},
+    {"id":"should-trigger-06","type":"should_trigger","prompt":"我因工伤追索赔偿，生活困难没钱交诉讼费，帮我写缓交诉讼费申请书。","expected_behavior":"应激活 legal-writing-Luanzhaoan-civil-party-motion","notes":"缓交诉讼费，须符合诉讼费用交纳办法列举情形"},
+    {"id":"should-trigger-07","type":"should_trigger","prompt":"法院按小额诉讼一审终审审我的财产确权案，我要提异议，申请转为按简易程序审理，帮我写异议书。","expected_behavior":"应激活 legal-writing-Luanzhaoan-civil-party-motion","notes":"适用小额诉讼程序异议，开庭前提出"},
+    {"id":"should-not-trigger-01","type":"should_not_trigger","prompt":"我是原告，第一次起诉，帮我写一份民事起诉状。","expected_behavior":"不应激活本技能，应激活 legal-writing-Luanzhaoan-complaint","notes":"跨技能混淆诱饵：原告初次起诉属 complaint"},
+    {"id":"should-not-trigger-02","type":"should_not_trigger","prompt":"我想变更诉讼请求，把索赔金额从10万提高到30万，帮我写变更诉讼请求申请书。","expected_behavior":"不应激活本技能，应激活 legal-writing-Luanzhaoan-civil-claim-change","notes":"跨技能混淆诱饵：变更诉讼请求属诉请变动"},
+    {"id":"should-not-trigger-03","type":"should_not_trigger","prompt":"对方起诉了我，我要针对他的诉讼请求进行答辩反驳，帮我写答辩状。","expected_behavior":"不应激活本技能，应激活 legal-writing-Luanzhaoan-defense","notes":"跨技能混淆诱饵：实体答辩属 defense，非程序异议"},
+    {"id":"should-not-trigger-04","type":"should_not_trigger","prompt":"我对法院的管辖权有异议，帮我写管辖权异议申请书。","expected_behavior":"不应激活本技能，应激活 legal-writing-Luanzhaoan-procedure-app","notes":"跨技能混淆诱饵：管辖异议属程序申请"},
+    {"id":"edge-01","type":"edge_case","prompt":"我对他们正在打官司的那套房子本身主张所有权（我才是真正的权利人），我想参加他们的诉讼。","expected_behavior":"有独立请求权的第三人应以起诉方式（另交起诉状）参加，应引导至 legal-writing-Luanzhaoan-complaint 并提示区分有/无独立请求权第三人；仅当用户明确是'与处理结果有利害关系'而非'对标的本身主张权利'时才走本技能","notes":"边界：有独立请求权第三人（起诉）vs 无独立请求权第三人（本技能申请书）"},
+    {"id":"edge-02","type":"edge_case","prompt":"作为被告，我既想针对原告请求答辩，又想反诉——但我的反诉跟本诉其实没有直接牵连关系。","expected_behavior":"反诉须与本诉有直接牵连，无牵连应另案起诉而非反诉；答辩部分归 defense，本技能仅在反诉成立时适用，须先提示核验牵连关系","notes":"边界：反诉牵连关系要件＋反诉/答辩并行区分"}
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "7 should_trigger + 4 should_not_trigger（含跨技能诱饵指向 complaint / civil-claim-change / defense / procedure-app）+ 2 edge_case。"
+}

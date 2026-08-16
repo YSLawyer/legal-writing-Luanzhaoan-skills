@@ -1,0 +1,17 @@
+# 构建/工作区中间产物，不随发布仓库提交
+build/
+source/
+sections2/
+sections3/
+*.py
+_distill_report.html
+
+# 操作系统/编辑器
+.DS_Store
+Thumbs.db
+*.swp
+~*
+
+# 本地敏感配置
+.env
+*.local

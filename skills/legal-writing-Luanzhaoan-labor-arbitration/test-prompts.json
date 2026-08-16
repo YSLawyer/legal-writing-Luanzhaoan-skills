@@ -1,0 +1,20 @@
+{
+  "skill": "legal-writing-Luanzhaoan-labor-arbitration",
+  "version": "0.1.0",
+  "source_book": "《律师文书写作技能与范例》第四版 栾兆安",
+  "darwin_compatible": true,
+  "test_cases": [
+    {"id":"should-trigger-01","type":"should_trigger","prompt":"公司拖欠我三个月的工资，我要申请劳动仲裁，帮我写一份劳动争议仲裁申请书。","expected_behavior":"应激活 legal-writing-Luanzhaoan-labor-arbitration","notes":"典型劳动仲裁申请，追索劳动报酬属劳动争议"},
+    {"id":"should-trigger-02","type":"should_trigger","prompt":"我单位收到劳动仲裁申请书副本，10天内要交答辩书，帮我起草一份仲裁答辩书反驳对方。","expected_behavior":"应激活 legal-writing-Luanzhaoan-labor-arbitration","notes":"用人单位仲裁答辩，属本章答辩书"},
+    {"id":"should-trigger-03","type":"should_trigger","prompt":"仲裁委受理了我这个案子但它没管辖权，帮我写一份管辖权异议书请求移送。","expected_behavior":"应激活 legal-writing-Luanzhaoan-labor-arbitration","notes":"劳动争议仲裁管辖异议，地域管辖（劳动合同履行地/用人单位所在地）"},
+    {"id":"should-trigger-04","type":"should_trigger","prompt":"公司告我违反竞业限制，我要在仲裁里反申请它支付竞业限制经济补偿，写个反申请书。","expected_behavior":"应激活 legal-writing-Luanzhaoan-labor-arbitration","notes":"仲裁反申请，本申请被申请人向申请人提出"},
+    {"id":"should-trigger-05","type":"should_trigger","prompt":"我在工地受了工伤，生活困难，仲裁期间帮我申请先予执行工伤医疗费。","expected_behavior":"应激活 legal-writing-Luanzhaoan-labor-arbitration","notes":"追索工伤医疗费先予执行，本章覆盖文书"},
+    {"id":"should-trigger-06","type":"should_trigger","prompt":"这个劳动仲裁是一裁终局，我公司不服，帮我写申请撤销仲裁裁决的文书交给中院。","expected_behavior":"应激活 legal-writing-Luanzhaoan-labor-arbitration","notes":"用人单位对一裁终局裁决申请撤销，30日内向中院提出"},
+    {"id":"should-not-trigger-01","type":"should_not_trigger","prompt":"买卖合同的货款纠纷，合同里约定了仲裁条款，帮我写一份商事仲裁申请书。","expected_behavior":"不应激活本技能，应激活 legal-writing-Luanzhaoan-arbitration","notes":"跨技能诱饵：民商事仲裁以仲裁协议为前提，非劳动争议"},
+    {"id":"should-not-trigger-02","type":"should_not_trigger","prompt":"我和公司在调解组织那里谈好了，帮我写一份劳动争议调解协议书。","expected_behavior":"不应激活本技能，应激活 legal-writing-Luanzhaoan-mediation","notes":"跨技能诱饵：劳动争议先行调解，非仲裁文书"},
+    {"id":"should-not-trigger-03","type":"should_not_trigger","prompt":"劳动仲裁裁决下来了我不服，要向人民法院起诉，帮我写个民事起诉状。","expected_behavior":"不应激活本技能，应激活 legal-writing-Luanzhaoan-complaint","notes":"对仲裁裁决不服进入劳动诉讼阶段，起诉书交给 complaint"},
+    {"id":"edge-01","type":"edge_case","prompt":"仲裁裁决生效后公司还不给钱，我要去法院申请强制执行，这算不算劳动争议仲裁文书？","expected_behavior":"不应按劳动争议仲裁文书处理，应激活 legal-writing-Luanzhaoan-enforcement","notes":"生效裁决进入执行阶段，属执行文书而非仲裁阶段文书，边界需明确区分"}
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "6 should_trigger + 3 should_not_trigger（含跨技能诱饵指向 arbitration / mediation / complaint）+ 1 edge_case（执行阶段边界）。"
+}

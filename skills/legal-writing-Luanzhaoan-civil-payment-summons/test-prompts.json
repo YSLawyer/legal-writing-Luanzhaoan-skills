@@ -1,0 +1,20 @@
+{
+  "skill": "legal-writing-Luanzhaoan-civil-payment-summons",
+  "version": "0.1.0",
+  "source_book": "《律师文书写作技能与范例》第四版 栾兆安",
+  "darwin_compatible": true,
+  "test_cases": [
+    {"id":"should-trigger-01","type":"should_trigger","prompt":"公司拖欠我4个月工资，我想直接向法院申请支付令，帮我写一份支付令申请书。","expected_behavior":"应激活 legal-writing-Luanzhaoan-civil-payment-summons","notes":"拖欠劳动报酬申请支付令，本章四十三支付令申请书典型场景"},
+    {"id":"should-trigger-02","type":"should_trigger","prompt":"我借给别人3万块，有借条，对方到期不还，人就在本地也没躲，想走督促程序，写个支付令申请。","expected_behavior":"应激活 legal-writing-Luanzhaoan-civil-payment-summons","notes":"金钱债权到期数额确定，督促程序追偿"},
+    {"id":"should-trigger-03","type":"should_trigger","prompt":"我收到法院的支付令，但觉得债务数额有争议，要在15天内提异议，帮我写支付令异议书。","expected_behavior":"应激活 legal-writing-Luanzhaoan-civil-payment-summons","notes":"债务人收到支付令提书面异议，本章四十五"},
+    {"id":"should-trigger-04","type":"should_trigger","prompt":"公司的银行承兑汇票出差时被偷了，想申请公示催告，帮我起草公示催告申请书。","expected_behavior":"应激活 legal-writing-Luanzhaoan-civil-payment-summons","notes":"可背书转让票据被盗，申请公示催告，本章四十六"},
+    {"id":"should-trigger-05","type":"should_trigger","prompt":"之前申请的公示催告还没公告，被盗的汇票被公安追回来了，想撤回申请，帮我写撤回公示催告申请书。","expected_behavior":"应激活 legal-writing-Luanzhaoan-civil-payment-summons","notes":"公示催告前票据追回，撤回申请，本章四十七"},
+    {"id":"should-not-trigger-01","type":"should_not_trigger","prompt":"支付令已经生效了，对方还是不还钱，我要向法院申请强制执行。","expected_behavior":"不应激活本技能，应激活 legal-writing-Luanzhaoan-enforcement","notes":"跨技能混淆诱饵：支付令已生效进入执行阶段，非起草督促程序文书"},
+    {"id":"should-not-trigger-02","type":"should_not_trigger","prompt":"帮我申请宣告他下落不明，走特别程序，写一份申请书。","expected_behavior":"不应激活本技能，应激活 legal-writing-Luanzhaoan-civil-special-procedure","notes":"跨技能混淆诱饵：宣告失踪属特别程序，非督促/公示催告程序"},
+    {"id":"should-not-trigger-03","type":"should_not_trigger","prompt":"我不服二审生效判决，要申请再审，帮我写再审申请书。","expected_behavior":"不应激活本技能，应激活 legal-writing-Luanzhaoan-retrial","notes":"对生效裁判申请再审，非督促/公示催告程序"},
+    {"id":"edge-01","type":"edge_case","prompt":"我公司的汇票丢失后申请了公示催告，除权判决已经公告了，现在有个利害关系人说他因正当理由没来得及申报权利，想起诉。","expected_behavior":"不直接套用公示催告申请书等本章文书，应提示按现行民诉法规定由利害关系人自知道判决公告之日起1年内向作出判决的法院另行起诉（非再审），可转 complaint/retrial 或另行起诉路径","notes":"除权判决后的利害关系人救济是另行起诉，超出本章五文书范围，属邻近边界"},
+    {"id":"edge-02","type":"edge_case","prompt":"我收到支付令，债务本身没异议，就是现在没钱还，想缓缓，能不能写个支付令异议书拖一拖？","expected_behavior":"可激活本技能解释规则，但不按有效异议起草：仅以缺乏清偿能力、延缓期限、变更清偿方式为由的异议不影响支付令效力","notes":"边界模糊：形式上要异议书，实质不构成有效异议，须先释明而非直接套模板"}
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "5 should_trigger + 3 should_not_trigger（含跨技能诱饵指向 enforcement/civil-special-procedure/retrial）+ 2 edge_case。"
+}

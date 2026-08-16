@@ -1,0 +1,59 @@
+{
+  "skill": "legal-writing-Luanzhaoan-procedure-app",
+  "version": "0.1.0",
+  "source_book": "《律师文书写作技能与范例》第四版 — 栾兆安",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "PA-01",
+      "type": "should_trigger",
+      "prompt": "对方欠我货款一直不还，我怕他转移财产，想申请诉讼财产保全冻结他的银行卡，申请书怎么写？",
+      "expected_behavior": "触发 procedure-app 技能，引导用户按首部/正文（请求事项：冻结具体账户及金额+事实理由：防止判决难以执行+担保）/尾部结构起草保全申请书，并核对民诉法保全要件（给付内容+必要性+担保）。",
+      "notes": "典型诉讼财产保全申请请求。"
+    },
+    {
+      "id": "PA-02",
+      "type": "should_trigger",
+      "prompt": "我被起诉了，但受理这个案子的法院明明没有管辖权，我要提管辖权异议，管辖权异议书怎么写？",
+      "expected_behavior": "触发 procedure-app 技能，提示管辖异议须由原审被告在答辩期（收到起诉状副本15日内）提出，并按首部/请求事项（移送有管辖权法院）/事实理由（依管辖连接点论证）/尾部起草。",
+      "notes": "典型管辖权异议申请请求。"
+    },
+    {
+      "id": "PA-03",
+      "type": "should_trigger",
+      "prompt": "对方手里有份对我很不利的关键书证，我担心他销毁，我想申请证据保全，申请书应该包含哪些内容？",
+      "expected_behavior": "触发 procedure-app 技能，按程序性申请通用范式（首部+请求事项+事实理由+尾部）起草证据保全申请，并提示其对应法条与保全必要性要件须核对现行法。",
+      "notes": "证据保全属程序性申请，验证通用范式迁移。"
+    },
+    {
+      "id": "PA-04",
+      "type": "should_trigger",
+      "prompt": "I want to apply for a payment order against my debtor who owes me 30,000 yuan. How should I draft the application to the court?",
+      "expected_behavior": "触发 procedure-app 技能，按程序性申请范式（首部+请求事项：请求发出支付令+事实理由：债权债务关系明确无争议）/尾部起草支付令申请，并核对督促程序现行法条。",
+      "notes": "英文 trigger，验证跨语言触发与支付令场景。"
+    },
+    {
+      "id": "CN-01",
+      "type": "should_not_trigger",
+      "prompt": "对方欠我货款，我要去法院告他，帮我写一份民事起诉状。",
+      "expected_behavior": "不应触发 procedure-app；应触发 legal-writing-Luanzhaoan-complaint（起诉状）。本技能专管程序性申请而非主诉状。",
+      "notes": "跨技能混淆诱饵：要写起诉状→complaint，不是程序申请。"
+    },
+    {
+      "id": "CN-02",
+      "type": "should_not_trigger",
+      "prompt": "对方已经起诉我了，他说的都不属实，我要写一份答辩状反驳，怎么写？",
+      "expected_behavior": "不应触发 procedure-app；应触发 legal-writing-Luanzhaoan-defense（答辩状）。虽由被诉方提出，但答辩状是实体应诉文书而非程序性申请。",
+      "notes": "跨技能混淆诱饵：实体答辩→defense。"
+    },
+    {
+      "id": "ED-01",
+      "type": "edge_case",
+      "prompt": "我还没正式起诉，但发现对方正在低价卖房转移资产，能直接申请财产保全吗？申请书怎么写？",
+      "expected_behavior": "触发 procedure-app 但区分：此为诉前财产保全（非诉讼保全），须提供担保且须在法院采取保全后30日内起诉或申请仲裁，否则保全解除；应据此提示用户并调整申请书（请求事项写明'诉前保全'、强调担保与30日起诉期限），而非直接套用诉讼保全模板。",
+      "notes": "边界场景：诉前保全 vs 诉讼保全要件不同，检验对现行法特别规则的处理与判停/提示。"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "7 条用例含 4 条 should_trigger（财产保全、管辖异议、证据保全、英文支付令）、2 条 should_not_trigger（CN-01 跨技能混淆应触发 complaint、CN-02 应触发 defense）、1 条 edge_case（诉前保全与诉讼保全区分）。重点验证本技能专管'程序性申请'而非主诉状，以及与 complaint/defense 的边界。"
+}

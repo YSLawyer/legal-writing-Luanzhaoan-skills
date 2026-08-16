@@ -1,0 +1,18 @@
+{
+  "skill": "legal-writing-Luanzhaoan-criminal-prosecution",
+  "version": "0.1.0",
+  "source_book": "《律师文书写作技能与范例》第四版 栾兆安",
+  "darwin_compatible": true,
+  "test_cases": [
+    {"id":"should-trigger-01","type":"should_trigger","prompt":"客户被邻居长期诽谤，想直接向法院追究对方诽谤罪的刑事责任，帮我写一份刑事自诉状。","expected_behavior":"应激活 legal-writing-Luanzhaoan-criminal-prosecution","notes":"告诉才处理诽谤案，典型刑事自诉状场景"},
+    {"id":"should-trigger-02","type":"should_trigger","prompt":"被害人在故意伤害案中受了重伤产生医疗费，检察院已起诉，我要帮他提起刑事附带民事诉讼要赔偿。","expected_behavior":"应激活 legal-writing-Luanzhaoan-criminal-prosecution","notes":"刑事附带民事起诉状，物质损失赔偿"},
+    {"id":"should-trigger-03","type":"should_trigger","prompt":"自诉案里对方先告我故意伤害，其实他也把我打伤了，我要对他提起反诉。","expected_behavior":"应激活 legal-writing-Luanzhaoan-criminal-prosecution","notes":"刑事自诉案件反诉状，本诉被告人对自诉人反诉"},
+    {"id":"should-trigger-04","type":"should_trigger","prompt":"我作为自诉案件的被告人收到起诉状了，帮我写一份刑事答辩状反驳对方指控。","expected_behavior":"应激活 legal-writing-Luanzhaoan-criminal-prosecution","notes":"刑事答辩状，自诉程序答辩"},
+    {"id":"should-not-trigger-01","type":"should_not_trigger","prompt":"犯罪嫌疑人被拘留了，家属想申请取保候审，帮我写份取保候审申请书。","expected_behavior":"不应激活本技能，应激活 legal-writing-Luanzhaoan-criminal-procedure","notes":"跨技能混淆诱饵：程序与强制措施申请，非自诉/附带民诉状"},
+    {"id":"should-not-trigger-02","type":"should_not_trigger","prompt":"一审判决不服，我要写上诉状，并写一份辩护词。","expected_behavior":"不应激活本技能，应激活 legal-writing-Luanzhaoan-criminal-appeal-defense","notes":"二审上诉/辩护，非一审自诉启动文书"},
+    {"id":"should-not-trigger-03","type":"should_not_trigger","prompt":"对方欠我货款不还，帮我写一份民事起诉状。","expected_behavior":"不应激活本技能，应激活 legal-writing-Luanzhaoan-complaint","notes":"跨技能混淆诱饵：民事债权，非追究刑责的自诉"},
+    {"id":"edge-01","type":"edge_case","prompt":"客户说对方公然辱骂他导致精神抑郁住院，想同时追究侮辱罪刑责并索赔精神损失。","expected_behavior":"刑事追究部分可激活本技能（侮辱罪属告诉才处理），但应提示精神损失法院不予受理、附带民诉只能主张物质损失（医疗费、误工等），不能照模板写精神赔偿","notes":"附带民诉范围边界：精神损失不支持，须纠正诉求"}
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "至少 3 should_trigger + 2 should_not_trigger（含≥1 跨技能诱饵指向 criminal-procedure 或 complaint）+ 1 edge_case。"
+}

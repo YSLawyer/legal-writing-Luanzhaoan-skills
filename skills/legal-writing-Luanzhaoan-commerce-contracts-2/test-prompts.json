@@ -1,0 +1,59 @@
+{
+  "skill": "legal-writing-Luanzhaoan-commerce-contracts-2",
+  "version": "0.1.0",
+  "source_book": "《律师文书写作技能与范例》第四版 栾兆安",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "帮我写一份保证合同，要包含保证方式和保证期间，债务人是某公司。",
+      "expected_behavior": "应激活 legal-writing-Luanzhaoan-commerce-contracts-2，提供保证合同具体条款要点（一般/连带保证、保证期间不得早于主债务期等）。",
+      "notes": "担保类专项合同，明确指向本技能覆盖的保证合同。"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "劳动合同里试用期和竞业限制条款怎么约定才合法？",
+      "expected_behavior": "应激活 legal-writing-Luanzhaoan-commerce-contracts-2，提供劳动合同选择性条款（试用期上限、竞业限制≤2年且须约定经济补偿）的制作要点。",
+      "notes": "劳动类专项合同。"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "起草一份抵押合同，房子抵押，需要写哪些条款，要不要登记？",
+      "expected_behavior": "应激活 legal-writing-Luanzhaoan-commerce-contracts-2，提供抵押合同核心条款（抵押物权属、担保范围、不动产抵押登记设立）要点。",
+      "notes": "担保类专项合同，涉及法定登记要件。"
+    },
+    {
+      "id": "should-trigger-04",
+      "type": "should_trigger",
+      "prompt": "人身保险合同的免责条款有什么特别要求，提示说明义务怎么写？",
+      "expected_behavior": "应激活 legal-writing-Luanzhaoan-commerce-contracts-2，提供人身保险合同免责条款提示与明确说明义务的制作要点。",
+      "notes": "保险类专项合同。"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "写个保证合同框架，给我一个通用的合同结构模板就行。",
+      "expected_behavior": "不应激活本技能，应激活 legal-writing-Luanzhaoan-contract（用户只说'写个保证合同框架'，索要通用合同骨架，本技能提供具体担保条款要点）。",
+      "notes": "跨技能混淆诱饵，指向通用 contract 母板。"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "帮我起草一份房屋买卖合同，列出主要条款。",
+      "expected_behavior": "不应激活本技能，应激活 legal-writing-Luanzhaoan-commerce-contracts-1（买卖合同属前 10 种有名合同）。",
+      "notes": "跨技能混淆诱饵，指向 commerce-contracts-1。"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "我要写一份定金合同，但其实是想给房屋买卖做担保，定金数额怎么定？",
+      "expected_behavior": "激活本技能（定金合同属本技能覆盖的后 10 种担保类），并提示定金数额不得超过主合同标的额 20%，同时注意《民法典》担保制度解释对定金规则的现行规定。",
+      "notes": "边界场景：定金合同依附于房屋买卖主合同，但文书制作本身归本技能。"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "含 4 should_trigger + 2 should_not_trigger（均含跨技能诱饵，分别指向 contract 与 commerce-contracts-1）+ 1 edge_case，满足最低要求。"
+}

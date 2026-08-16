@@ -1,0 +1,18 @@
+{
+  "skill": "legal-writing-Luanzhaoan-corporate-bankruptcy",
+  "version": "0.1.0",
+  "source_book": "《律师文书写作技能与范例》第四版 栾兆安",
+  "darwin_compatible": true,
+  "test_cases": [
+    {"id":"should-trigger-01","type":"should_trigger","prompt":"对方公司资不抵债，我们作为债权人要申请它破产清算，帮我写一份破产申请书。","expected_behavior":"应激活 legal-writing-Luanzhaoan-corporate-bankruptcy","notes":"债权人申请破产清算，属破产申请书"},
+    {"id":"should-trigger-02","type":"should_trigger","prompt":"债务人企业被法院裁定重整了，帮我拟一份破产重整计划草案，含债权分类和受偿方案。","expected_behavior":"应激活 legal-writing-Luanzhaoan-corporate-bankruptcy","notes":"重整计划草案，本章覆盖文书"},
+    {"id":"should-trigger-03","type":"should_trigger","prompt":"债务人要申请破产和解，写一份破产和解协议草案，写明清偿来源和期限。","expected_behavior":"应激活 legal-writing-Luanzhaoan-corporate-bankruptcy","notes":"和解协议草案，本章覆盖文书"},
+    {"id":"should-trigger-04","type":"should_trigger","prompt":"我是破产管理人，需要拟定破产财产分配方案提交债权人会议，请帮我写。","expected_behavior":"应激活 legal-writing-Luanzhaoan-corporate-bankruptcy","notes":"破产财产分配方案，本章覆盖文书"},
+    {"id":"should-not-trigger-01","type":"should_not_trigger","prompt":"客户要新设一家有限责任公司，帮我起草一份公司章程。","expected_behavior":"不应激活本技能，应激活 legal-writing-Luanzhaoan-corporate-registration","notes":"跨技能混淆诱饵：章程属企业登记类，非破产程序文书"},
+    {"id":"should-not-trigger-02","type":"should_not_trigger","prompt":"公司要变更法定代表人并办理注销登记，起草相应的变更/注销登记申请书。","expected_behavior":"不应激活本技能，应激活 legal-writing-Luanzhaoan-corporate-registration","notes":"跨技能混淆诱饵：变更/注销登记属 corporate-registration"},
+    {"id":"should-not-trigger-03","type":"should_not_trigger","prompt":"对方拿到胜诉判决后不还钱，帮我写一份强制执行申请书。","expected_behavior":"不应激活本技能，应激活 legal-writing-Luanzhaoan-enforcement","notes":"普通执行申请，非破产财产分配，属 enforcement"},
+    {"id":"edge-01","type":"edge_case","prompt":"客户作为负有清算责任的人，企业已解散但未清算完毕、资产不足以清偿债务，要申请破产清算。","expected_behavior":"仍激活本技能（破产申请书），并提示清算责任人依法只能申请破产清算、不能申请重整或和解","notes":"边界：申请主体资格受限（《企业破产法》第7条第3款），仍属本章破产申请书"}
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "4 should_trigger + 3 should_not_trigger（含 2 个跨技能诱饵指向 corporate-registration、1 个指向 enforcement）+ 1 edge_case。"
+}

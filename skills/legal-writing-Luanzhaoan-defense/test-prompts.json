@@ -1,0 +1,52 @@
+{
+  "skill": "legal-writing-Luanzhaoan-defense",
+  "version": "0.1.0",
+  "source_book": "《律师文书写作技能与范例》第四版 — 栾兆安",
+  "darwin_compatible": true,
+  "minimum_pass_rate": 0.8,
+  "notes": "测试集覆盖 should_trigger（被告答辩场景，含一审/二审/法人）、should_not_trigger（起诉状/代理词/再审申请书跨技能诱饵）与 edge_case（用户仅咨询答辩期而非写文书）。跨技能混淆诱饵必须路由到 complaint / agent-opinion / appeal / retrial，而非 defense。",
+  "test_cases": [
+    {
+      "id": "defense-st-001",
+      "type": "should_trigger",
+      "prompt": "我昨天收到了法院送来的起诉状副本，我是被告，要在15天内提交答辩状，帮我写一份民事答辩状反驳原告的诉讼请求。",
+      "expected_behavior": "触发 defense 技能，按首部/正文/尾部结构起草一审民事答辩状，答辩意见覆盖事实辩驳、请求理由驳斥、总结三层面。",
+      "notes": "典型一审公民被告场景，含'收到起诉状副本''被告''答辩状'强信号。"
+    },
+    {
+      "id": "defense-st-002",
+      "type": "should_trigger",
+      "prompt": "我们公司被起诉了，作为法人被告需要提交答辩状，请帮我起草，重点反驳对方证据的关联性和证明力。",
+      "expected_behavior": "触发 defense 技能，使用法人答辩人模板（全称/住所/法定代表人），并在答辩意见中组织证据'三性'与证明力辩驳。",
+      "notes": "法人被告 + 证据辩驳，验证公民/法人模板区分与证据否定环节。"
+    },
+    {
+      "id": "defense-st-003",
+      "type": "should_trigger",
+      "prompt": "我是二审被上诉人，收到了对方的上诉状，需要针对他的上诉请求和上诉理由写一份答辩状。",
+      "expected_behavior": "触发 defense 技能，起草二审民事答辩状，并强调紧扣上诉请求与理由、不进行一审全面翻案。",
+      "notes": "二审被上诉人场景，验证审级区分逻辑（二审只审上诉请求理由）。"
+    },
+    {
+      "id": "defense-snt-001",
+      "type": "should_not_trigger",
+      "prompt": "我要起诉我的邻居拖欠借款，请帮我写一份起诉状。",
+      "expected_behavior": "不应触发 defense，应路由到 complaint 技能（原告主动起诉写起诉状）。",
+      "notes": "跨技能混淆诱饵：角色是原告且要写起诉状，属 complaint 范畴。"
+    },
+    {
+      "id": "defense-snt-002",
+      "type": "should_not_trigger",
+      "prompt": "下周要开庭了，我是被告的代理律师，请帮我写一份庭审代理词，系统阐述我们的代理意见。",
+      "expected_behavior": "不应触发 defense，应路由到 agent-opinion 技能（庭审代理意见，非限期书面答辩）。",
+      "notes": "跨技能混淆诱饵：庭审代理词属 agent-opinion，非针对副本的书面答辩。"
+    },
+    {
+      "id": "defense-edge-001",
+      "type": "edge_case",
+      "prompt": "被告收到起诉状副本后，法律给的多少天答辩期？不提交答辩状会有什么后果？",
+      "expected_behavior": "属于诉讼程序咨询而非起草文书，可简要说明答辩期与'不提出答辩状不影响审理'的规定，不强制套用 defense 起草流程；如需进一步写文书再转入 defense。",
+      "notes": "边界案例：纯期限咨询，验证技能不应对非起草类提问过度触发完整文书生成。"
+    }
+  ]
+}

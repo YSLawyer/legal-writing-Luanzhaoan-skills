@@ -1,0 +1,19 @@
+{
+  "skill": "legal-writing-Luanzhaoan-arbitration",
+  "version": "0.1.0",
+  "source_book": "《律师文书写作技能与范例》第四版 栾兆安",
+  "darwin_compatible": true,
+  "test_cases": [
+    {"id":"should-trigger-01","type":"should_trigger","prompt":"我和对方合同里约定了仲裁条款，现在对方违约不给钱，帮我写一份仲裁申请书。","expected_behavior":"应激活 legal-writing-Luanzhaoan-arbitration","notes":"典型民商事仲裁申请场景，有仲裁协议、向仲裁委申请"},
+    {"id":"should-trigger-02","type":"should_trigger","prompt":"我们是仲裁被申请人，收到仲裁申请书副本，想写答辩书反驳，同时提个反请求。","expected_behavior":"应激活 legal-writing-Luanzhaoan-arbitration","notes":"仲裁答辩书与仲裁反请求书，本章覆盖"},
+    {"id":"should-trigger-03","type":"should_trigger","prompt":"收到仲裁委的裁决，我认为仲裁程序违法、对方隐瞒了关键证据，要申请撤销仲裁裁决。","expected_behavior":"应激活 legal-writing-Luanzhaoan-arbitration","notes":"撤销仲裁裁决申请书，对应《仲裁法》第58条法定情形"},
+    {"id":"should-trigger-04","type":"should_trigger","prompt":"仲裁裁决生效后对方一直不履行，帮我写一份向法院申请执行仲裁裁决的申请书。","expected_behavior":"应激活 legal-writing-Luanzhaoan-arbitration","notes":"执行仲裁裁决申请书，归本技能而非普通执行"},
+    {"id":"should-trigger-05","type":"should_trigger","prompt":"纠纷已经发生，双方想事后签一份独立的仲裁协议书，把争议提交某仲裁委员会。","expected_behavior":"应激活 legal-writing-Luanzhaoan-arbitration","notes":"独立仲裁协议书（纠纷前后另行订立），非合同内仲裁条款"},
+    {"id":"should-not-trigger-01","type":"should_not_trigger","prompt":"公司拖欠我三个月工资还违法解除劳动合同，我要申请劳动仲裁，帮我写申请书。","expected_behavior":"不应激活本技能，应激活 legal-writing-Luanzhaoan-labor-arbitration","notes":"跨技能混淆诱饵：劳动争议仲裁法定前置，非民商事仲裁"},
+    {"id":"should-not-trigger-02","type":"should_not_trigger","prompt":"我们在起草一份买卖合同，想在里面加一条仲裁条款，约定争议提交仲裁。","expected_behavior":"不应激活本技能，应激活 legal-writing-Luanzhaoan-contract","notes":"跨技能混淆诱饵：合同内仲裁条款起草归 contract"},
+    {"id":"should-not-trigger-03","type":"should_not_trigger","prompt":"双方经人民调解委员会调解达成一致，帮我写一份调解协议文本。","expected_behavior":"不应激活本技能，应激活 legal-writing-Luanzhaoan-mediation","notes":"跨技能混淆诱饵：调解协议文本本身归 mediation"},
+    {"id":"edge-01","type":"edge_case","prompt":"双方经人民调解委员会调解达成协议，现在想一起向法院申请司法确认这份调解协议。","expected_behavior":"可激活本技能（司法确认调解协议申请书为本技能覆盖文书），并说明调解协议文本本身起草归 mediation","notes":"边界模糊：名字带调解，但司法确认申请书属本技能，与 mediation 的协议起草相区分"}
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "5 should_trigger + 3 should_not_trigger（含跨技能诱饵指向 labor-arbitration / contract / mediation）+ 1 edge_case。"
+}

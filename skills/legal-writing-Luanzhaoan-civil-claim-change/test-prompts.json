@@ -1,0 +1,19 @@
+{
+  "skill": "legal-writing-Luanzhaoan-civil-claim-change",
+  "version": "0.1.0",
+  "source_book": "《律师文书写作技能与范例》第四版 栾兆安",
+  "darwin_compatible": true,
+  "test_cases": [
+    {"id":"should-trigger-01","type":"should_trigger","prompt":"案子法院已经受理了，原告现在想追加精神损害赔偿金5000元，帮我写一份增加诉讼请求申请书。","expected_behavior":"应激活 legal-writing-Luanzhaoan-civil-claim-change","notes":"典型的诉讼中增加诉请场景，落在二十二"},
+    {"id":"should-trigger-02","type":"should_trigger","prompt":"损失鉴定报告出来了，金额比原来起诉时多，帮我把诉讼请求的赔偿金额从86万变更成256万。","expected_behavior":"应激活 legal-writing-Luanzhaoan-civil-claim-change","notes":"变更诉讼请求，落在二十三"},
+    {"id":"should-trigger-03","type":"should_trigger","prompt":"调解中我方愿意放弃第3项诉讼请求（分割财产），帮写一份放弃诉讼请求声明书。","expected_behavior":"应激活 legal-writing-Luanzhaoan-civil-claim-change","notes":"放弃部分诉请，落在二十四"},
+    {"id":"should-trigger-04","type":"should_trigger","prompt":"双方开庭前达成和解了，帮我写一份民事撤诉申请书，撤回起诉。","expected_behavior":"应激活 legal-writing-Luanzhaoan-civil-claim-change","notes":"和解后撤诉，落在二十五"},
+    {"id":"should-trigger-05","type":"should_trigger","prompt":"之前法院裁定中止诉讼，现在中止的原因消除了，帮我写恢复诉讼申请书。","expected_behavior":"应激活 legal-writing-Luanzhaoan-civil-claim-change","notes":"中止原因消除后恢复诉讼，落在二十六"},
+    {"id":"should-not-trigger-01","type":"should_not_trigger","prompt":"对方欠我钱不还，我准备第一次去法院告他，帮我写一份民事起诉状。","expected_behavior":"不应激活本技能，应激活 legal-writing-Luanzhaoan-complaint","notes":"跨技能混淆诱饵：首次起诉属 complaint，非诉讼中诉请变动"},
+    {"id":"should-not-trigger-02","type":"should_not_trigger","prompt":"案件里还漏了一个共同被告，我想向法院申请追加当事人。","expected_behavior":"不应激活本技能，应激活 legal-writing-Luanzhaoan-civil-party-motion","notes":"跨技能混淆诱饵：追加当事人改的是诉讼主体，非诉讼请求"},
+    {"id":"should-not-trigger-03","type":"should_not_trigger","prompt":"判决已经生效了，我发现有新的证据，不服原判，帮我写再审申请书。","expected_behavior":"不应激活本技能，应激活 legal-writing-Luanzhaoan-retrial","notes":"跨技能混淆诱饵：生效裁判再审 vs 撤诉后恢复诉讼"},
+    {"id":"edge-01","type":"edge_case","prompt":"二审中双方和解了，上诉人想撤回上诉，帮我写一份撤回上诉的申请。","expected_behavior":"应激活本技能（民事撤诉申请书覆盖撤回起诉/反诉/上诉），并提示核对现行二审撤回上诉须法院裁定准许、原审原告二审撤回起诉另有特别规定","notes":"撤回上诉属本技能二十五的撤诉文书，但与上诉状（appeal 兄弟技能）易混淆，属边界情形"}
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "至少 3 should_trigger + 2 should_not_trigger（含≥2 跨技能诱饵指向 complaint / civil-party-motion）+ 1 edge_case。"
+}

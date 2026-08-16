@@ -1,0 +1,21 @@
+{
+  "skill": "legal-writing-Luanzhaoan-criminal-procedure",
+  "version": "0.1.0",
+  "source_book": "《律师文书写作技能与范例》第四版 栾兆安",
+  "darwin_compatible": true,
+  "test_cases": [
+    {"id":"should-trigger-01","type":"should_trigger","prompt":"侦查我当事人案子的那个侦查员是他单位经理的弟弟，帮当事人写一份回避申请书。","expected_behavior":"应激活 legal-writing-Luanzhaoan-criminal-procedure","notes":"回避申请书，侦查人员与当事人有利害关系情形"},
+    {"id":"should-trigger-02","type":"should_trigger","prompt":"作为辩护律师，有个关键证人掌握的书证我取不到，证人不配合，帮我写提请检察院收集调取证据申请书。","expected_behavior":"应激活 legal-writing-Luanzhaoan-criminal-procedure","notes":"提请收集调取证据申请书"},
+    {"id":"should-trigger-03","type":"should_trigger","prompt":"我代理被告人，想向被害人及其近亲属调查取证，需要法院许可，帮我写调查取证申请书。","expected_behavior":"应激活 legal-writing-Luanzhaoan-criminal-procedure","notes":"调查取证申请书，向被害人一方取证须许可"},
+    {"id":"should-trigger-04","type":"should_trigger","prompt":"开庭审理中，我需要申请法院通知关键证人钱某出庭作证，帮我写申请书。","expected_behavior":"应激活 legal-writing-Luanzhaoan-criminal-procedure","notes":"通知证人出庭申请书"},
+    {"id":"should-trigger-05","type":"should_trigger","prompt":"对司法鉴定意见有异议，鉴定人没签字、程序违法，帮我写重新鉴定申请书。","expected_behavior":"应激活 legal-writing-Luanzhaoan-criminal-procedure","notes":"重新鉴定、勘验申请书"},
+    {"id":"should-trigger-06","type":"should_trigger","prompt":"庭审中因需要重新鉴定，帮我写一份延期审理申请书。","expected_behavior":"应激活 legal-writing-Luanzhaoan-criminal-procedure","notes":"延期审理申请书，法定延期情形"},
+    {"id":"should-not-trigger-01","type":"should_not_trigger","prompt":"我当事人的家属想给他办取保候审，帮我写取保候审申请书。","expected_behavior":"不应激活本技能，应激活 legal-writing-Luanzhaoan-criminal-coercive-measures","notes":"跨技能混淆诱饵：取保候审属强制措施，非程序与证据申请"},
+    {"id":"should-not-trigger-02","type":"should_not_trigger","prompt":"对检察院的不起诉决定不服，帮我写申诉书。","expected_behavior":"不应激活本技能，应激活 legal-writing-Luanzhaoan-criminal-coercive-measures","notes":"跨技能混淆诱饵：不服不起诉申诉属监督申诉类"},
+    {"id":"should-not-trigger-03","type":"should_not_trigger","prompt":"我要以自诉人身份起诉对方诽谤罪，帮我写刑事自诉状。","expected_behavior":"不应激活本技能，应激活 legal-writing-Luanzhaoan-criminal-prosecution","notes":"跨技能混淆诱饵：自诉启动 vs 程序申请"},
+    {"id":"should-not-trigger-04","type":"should_not_trigger","prompt":"一审判决太重了，帮被告人写刑事上诉状。","expected_behavior":"不应激活本技能，应激活 legal-writing-Luanzhaoan-criminal-appeal-defense","notes":"跨技能混淆诱饵：上诉针对裁判，非程序与证据申请"},
+    {"id":"edge-01","type":"edge_case","prompt":"法院驳回了被告人一方对审判长的回避申请，被告人想申请复议。","expected_behavior":"仍可激活本技能（回避申请范畴，书中载明对驳回回避决定可复议一次），并提示核对现行刑诉法回避与复议条款、必要时检索 ima 确认是否有独立复议文书样式","notes":"边界情形：回避申请 vs 对驳回决定的复议，属本章回避申请的延伸救济"}
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "6 should_trigger + 4 should_not_trigger（含跨技能诱饵指向 criminal-coercive-measures / criminal-prosecution / criminal-appeal-defense）+ 1 edge_case。"
+}

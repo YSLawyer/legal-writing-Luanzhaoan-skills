@@ -1,0 +1,59 @@
+{
+  "skill": "legal-writing-Luanzhaoan-admin-litigation",
+  "version": "0.1.0",
+  "source_book": "《律师文书写作技能与范例》第四版 栾兆安",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "杨烁律师，我们公司被市人社局认定工伤，我想以公司名义写一份行政起诉状告这个认定决定。",
+      "expected_behavior": "应激活 legal-writing-Luanzhaoan-admin-litigation",
+      "notes": "被告为行政机关（人社局），属行政诉讼起诉状"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "我之前告街道办不作为的案子一审被驳回了，不服，要在15天内写行政上诉状。",
+      "expected_behavior": "应激活 legal-writing-Luanzhaoan-admin-litigation",
+      "notes": "不服行政一审裁判上诉，触发行政上诉状"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "我是区公安局法制科，法院把原告起诉我们处罚决定的副本送来了，需要写行政诉讼答辩状并提交证据和规范性文件。",
+      "expected_behavior": "应激活 legal-writing-Luanzhaoan-admin-litigation",
+      "notes": "行政机关作为一审被告提交答辩状，负举证责任"
+    },
+    {
+      "id": "should-trigger-04",
+      "type": "should_trigger",
+      "prompt": "生效的行政判决确有错误，有新的证据，要帮当事人写行政诉讼再审申请书向上一级法院申请再审。",
+      "expected_behavior": "应激活 legal-writing-Luanzhaoan-admin-litigation",
+      "notes": "针对生效行政裁判申请再审"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "我被邻居打了，要写个民事起诉状告他赔偿医疗费。",
+      "expected_behavior": "不应激活本技能，应激活 legal-writing-Luanzhaoan-complaint",
+      "notes": "跨技能混淆诱饵：被告为自然人邻居，属民事侵权而非行政诉讼"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "客户欠我公司货款，对方答辩说没收到货，我要写一份民事答辩状反驳。",
+      "expected_behavior": "不应激活本技能，应激活 legal-writing-Luanzhaoan-defense",
+      "notes": "民事纠纷答辩，被告为平等民事主体而非行政机关"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "当事人说三个月前收到了县国土局的征地决定，现在才想起来要起诉，还能写行政起诉状吗？",
+      "expected_behavior": "先核对起诉期限（直接起诉一般6个月，从知道行政行为起算），未超期则起草，已超期则提示时效风险而非强行起草",
+      "notes": "边界模糊：需先判断是否在法定起诉时限内，触发时效边界逻辑"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "至少 3 should_trigger + 2 should_not_trigger（含≥1 跨技能诱饵）+ 1 edge_case。"
+}

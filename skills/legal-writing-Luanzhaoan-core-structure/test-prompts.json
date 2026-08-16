@@ -1,0 +1,52 @@
+{
+  "skill": "legal-writing-Luanzhaoan-core-structure",
+  "version": "0.1.0",
+  "source_book": "《律师文书写作技能与范例》第四版 — 栾兆安",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "答辩状的结构一般怎么排？首部正文尾部分别写啥？",
+      "expected_behavior": "应激活 legal-writing-Luanzhaoan-core-structure，给出三段式母板与当事人信息写法",
+      "notes": "典型通用结构询问"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "帮我看看这份起诉状结构齐不齐，有没有漏项",
+      "expected_behavior": "应激活本技能，按首部/正文/尾部逐项核对结构完整性",
+      "notes": "结构审查场景"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "法人作为当事人的基本情况怎么列？",
+      "expected_behavior": "应激活本技能，给出法人/其他组织当事人字段写法",
+      "notes": "当事人信息字段询问"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "我要起草一份民事起诉状，诉讼请求和事实理由怎么写",
+      "expected_behavior": "不应激活本技能（结构母板），应激活 legal-writing-Luanzhaoan-complaint",
+      "notes": "跨技能混淆诱饵：具体文书专属写法交给 complaint"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "这份代理词的事实与理由说理太弱，帮我改得更有说服力",
+      "expected_behavior": "不应激活本技能（结构），应激活 legal-writing-Luanzhaoan-language",
+      "notes": "跨技能混淆诱饵：措辞说理交给 language"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "我要写一份从没见过的'海事强制令申请书'，结构怎么搭",
+      "expected_behavior": "可激活本技能给出通用母板，并提示具体写法参见 procedure-app 或同类申请范式",
+      "notes": "边界：陌生文书先用母板，再补专属内容"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "至少 3 条 should_trigger + 2 条 should_not_trigger（含 complaint、language 跨技能诱饵）+ 1 条 edge_case。"
+}

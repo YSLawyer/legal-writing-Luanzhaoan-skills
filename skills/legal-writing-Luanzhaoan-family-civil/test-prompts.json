@@ -1,0 +1,59 @@
+{
+  "skill": "legal-writing-Luanzhaoan-family-civil",
+  "version": "0.1.0",
+  "source_book": "《律师文书写作技能与范例》第四版 栾兆安",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "杨律师，我准备和老公协议离婚，帮我写一份离婚协议，把房子、孩子抚养和债务都约定清楚。",
+      "expected_behavior": "应激活 legal-writing-Luanzhaoan-family-civil",
+      "notes": "典型离婚协议起草需求，覆盖七要素"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "客户想立一份遗嘱把名下房产留给儿子，你帮我拟个代书遗嘱模板，要注意见证人要求。",
+      "expected_behavior": "应激活 legal-writing-Luanzhaoan-family-civil",
+      "notes": "遗嘱起草，含形式与见证人要件"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "我们几个兄弟姐妹要分父母留下的共同房产，写一份财产分割协议吧。",
+      "expected_behavior": "应激活 legal-writing-Luanzhaoan-family-civil",
+      "notes": "共有财产分割协议，身份属性明显"
+    },
+    {
+      "id": "should-trigger-04",
+      "type": "should_trigger",
+      "prompt": "债务人欠我100万拖了半年，给我起草一份债务追偿催促书，要能中断诉讼时效。",
+      "expected_behavior": "应激活 legal-writing-Luanzhaoan-family-civil",
+      "notes": "债务追偿催促书，单方催告文书"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "我们公司要采购一批设备，写个买卖合同，把价款、交货和违约责任定清楚。",
+      "expected_behavior": "不应激活本技能，应激活 legal-writing-Luanzhaoan-contract",
+      "notes": "跨技能混淆诱饵：纯商事交易合同，无身份属性"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "双方闹离婚到法院，法官组织调解，帮我写一份人民调解协议准备做司法确认。",
+      "expected_behavior": "不应激活本技能，应激活 legal-writing-Luanzhaoan-mediation",
+      "notes": "跨技能混淆诱饵：纠纷调解协议，非身份财产安排"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "我和未婚妻想签个婚前财产约定，把各自名下房子和婚后的收入怎么算写清楚。",
+      "expected_behavior": "仍应激活本技能（财产约定协议），但需提示用户未婚妻关系与婚后约定生效条件，并核对《民法典》婚姻家庭编",
+      "notes": "边界模糊：财产约定协议覆盖婚前/婚内，但需区分是否已婚、约定生效条件"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "至少 3 should_trigger + 2 should_not_trigger（含≥1 跨技能诱饵指向 contract）+ 1 edge_case。"
+}

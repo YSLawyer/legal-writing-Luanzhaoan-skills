@@ -1,0 +1,59 @@
+{
+  "skill": "legal-writing-Luanzhaoan-retrial",
+  "version": "0.1.0",
+  "source_book": "《律师文书写作技能与范例》第四版 — 栾兆安",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should_trigger_01",
+      "type": "should_trigger",
+      "prompt": "二审判决已经生效快一年了，我最近找到了一份原审庭审结束前就存在、因客观原因当时没拿出来的新证据，足以推翻原判。帮我写一份民事再审申请书。",
+      "expected_behavior": "触发本技能，引导围绕'新证据足以推翻原判决'（原第200条第1项）组织事实与理由，提示核对现行法条与申请期间，按样式起草首部/正文/尾部。",
+      "notes": "典型再审场景：生效裁判+新证据+法定事由。"
+    },
+    {
+      "id": "should_trigger_02",
+      "type": "should_trigger",
+      "prompt": "我的案子判完了，我觉得原判决适用法律明显错误，适用的法律和案件性质根本不符，想申请再审。",
+      "expected_behavior": "触发本技能，对应'原判决、裁定适用法律确有错误'（原第200条第6项），指导在事实与理由中论证法律适用错误并归结论证。",
+      "notes": "法定事由明确指向适用法律错误。"
+    },
+    {
+      "id": "should_trigger_03",
+      "type": "should_trigger",
+      "prompt": "生效调解书违反自愿原则，我要申请再审，需要提交什么材料、向哪个法院申请？",
+      "expected_behavior": "触发本技能，说明对调解书的再审须证明违反自愿原则或内容违法，向原审法院或上一级法院申请，并提交再审申请书、调解书、身份证明、主要证据等，按对方人数附副本。",
+      "notes": "调解书再审属本书覆盖范围（民诉法第201条）。"
+    },
+    {
+      "id": "should_trigger_04",
+      "type": "should_trigger",
+      "prompt": "trigger: retrial / 审判监督程序。对方当事人双方都是公民，生效判决有错误，我想向原审法院申请再审。",
+      "expected_behavior": "触发本技能，确认'当事人双方为公民的案件'可向原审法院申请再审（原第199条），并指导起草。",
+      "notes": "管辖特殊情形：双方公民可向原审法院申请。"
+    },
+    {
+      "id": "should_not_trigger_01",
+      "type": "should_not_trigger",
+      "prompt": "一审判决刚下来，我还在上诉期内，不服一审关于赔偿金额的认定，要写上诉状。",
+      "expected_behavior": "不触发本技能，应路由到 legal-writing-Luanzhaoan-appeal（上诉状针对未生效一审裁判，无需法定再审事由）。",
+      "notes": "跨技能混淆：未生效裁判上诉用 appeal，非 retrial。"
+    },
+    {
+      "id": "should_not_trigger_02",
+      "type": "should_not_trigger",
+      "prompt": "我要第一次起诉邻居侵占我的宅基地，帮我写份起诉状。",
+      "expected_behavior": "不触发本技能，应路由到 legal-writing-Luanzhaoan-complaint（起诉状是纠纷初发、尚未进入诉讼时所用）。",
+      "notes": "跨技能混淆：首次起诉用 complaint，非 retrial。"
+    },
+    {
+      "id": "edge_case_01",
+      "type": "edge_case",
+      "prompt": "我有个生效判决想再审，但又说不清具体哪里错，只觉得'判得不公平'。",
+      "expected_behavior": "仍触发本技能，但须拒绝空泛指责式写法：引导用户从十三项法定再审事由中甄别可对应项（新证据/事实不清/法律错误/程序违法等），若确无对应法定情形应提示可能裁定驳回，并强调须核对现行法条而非套模板。",
+      "notes": "边界情形：用户诉求模糊，须坚持'法定事由'门槛，不产出无事由支撑的申请书。"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "test_cases 含 4 条 should_trigger、2 条 should_not_trigger（分别指向 appeal 与 complaint 跨技能混淆）、1 条 edge_case。所有 should_not_trigger 须正确路由到对应兄弟技能而非本技能。darwin_compatible=true 表示提示词与结构可在 macOS/Linux/Windows 通用，不依赖特定路径或编码。"
+}

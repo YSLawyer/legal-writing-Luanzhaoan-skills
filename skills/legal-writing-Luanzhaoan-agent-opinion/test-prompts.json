@@ -1,0 +1,66 @@
+{
+  "skill": "legal-writing-Luanzhaoan-agent-opinion",
+  "version": "0.1.0",
+  "source_book": "《律师文书写作技能与范例》第四版 — 栾兆安",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "st-01",
+      "type": "should_trigger",
+      "prompt": "我是一审原告的诉讼代理人，下周开庭，请帮我起草一份民事诉讼代理词，重点论证我方诉讼请求的合法性和正当性。",
+      "expected_behavior": "触发本技能，产出一审原告方代理词：首部(名称+审判长和审判员)、序言(合法性依据+准备工作+基本态度)、正文(以起诉状为基础分点论证诉求)、尾部(签名+日期)。",
+      "notes": "典型一审原告方代理词场景，正文须以起诉状为基础。"
+    },
+    {
+      "id": "st-02",
+      "type": "should_trigger",
+      "prompt": "二审上诉人的律师需要在法庭辩论阶段发表意见，请写一份二审代理词，主要针对一审判决适用法律的错误进行辩驳。",
+      "expected_behavior": "触发本技能，产出二审上诉方代理词，正文以一审判决书和上诉请求为基础，聚焦原审裁判法律适用错误。",
+      "notes": "二审上诉方须针对一审判决书/原审裁判论证，区别于上诉状本身。"
+    },
+    {
+      "id": "st-03",
+      "type": "should_trigger",
+      "prompt": "作为被告的诉讼代理人，我想准备一份开庭时宣读的代理意见，反驳原告的起诉事实。",
+      "expected_behavior": "触发本技能，产出一审被告方代理词，序言说明出庭合法性，正文针对起诉书事实与理由反驳论证。",
+      "notes": "被告方代理词针对起诉书，注意与答辩状区分。"
+    },
+    {
+      "id": "st-04",
+      "type": "should_trigger",
+      "prompt": "再审案件的法庭审理中，我方代理人要提交书面代理词，结构该怎么安排？",
+      "expected_behavior": "触发本技能，提示再审代理词仍遵循首部/序言/正文/尾部四段结构，正文针对原审生效裁判论证。",
+      "notes": "再审代理词针对原审生效裁判，区别于再审申请书。"
+    },
+    {
+      "id": "snt-01",
+      "type": "should_not_trigger",
+      "prompt": "请帮我写一份民事答辩状，针对原告的起诉状逐条反驳。",
+      "expected_behavior": "不触发本技能，应触发 legal-writing-Luanzhaoan-defense（答辩状）。代理词是庭审辩论意见，答辩状是正式答辩书。",
+      "notes": "跨技能混淆测试：答辩状 vs 代理词。"
+    },
+    {
+      "id": "snt-02",
+      "type": "should_not_trigger",
+      "prompt": "我要向法院提交一份民事起诉状，列明诉讼请求和事实理由。",
+      "expected_behavior": "不触发本技能，应触发 legal-writing-Luanzhaoan-complaint（起诉状）。",
+      "notes": "起诉状是启动诉讼的诉状，非庭审辩论意见。"
+    },
+    {
+      "id": "snt-03",
+      "type": "should_not_trigger",
+      "prompt": "一审判决对我方不利，请帮我起草一份上诉状，写明上诉请求和理由。",
+      "expected_behavior": "不触发本技能，应触发 legal-writing-Luanzhaoan-appeal（上诉状）。",
+      "notes": "上诉状是程序文书，二审代理词是建立在其基础上的庭审辩论意见。"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "我既要准备一份答辩状应对起诉，也要让律师在开庭时念一段正式的代理词，这两份分别怎么写？",
+      "expected_behavior": "识别为混合需求：答辩状部分应触发 defense 技能，开庭代理词部分触发本技能(agent-opinion)；需向用户澄清两份文书边界，避免把代理词写成答辩状。",
+      "notes": "边界歧义测试：同一用户同时需要答辩状与代理词，考察技能分流与澄清能力。"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "本测试集含4条 should_trigger、3条 should_not_trigger（其中 snt-01 为跨技能混淆 defense）、1条 edge_case。重点验证：(1)代理词四段结构与审级针对性；(2)与 complaint/defense/appeal 的区分；(3)边缘混合需求的澄清分流。书中实例2（二审）原文截断，测试不依赖其全文。"
+}

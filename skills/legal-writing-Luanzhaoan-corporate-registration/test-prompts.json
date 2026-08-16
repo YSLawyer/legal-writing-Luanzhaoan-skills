@@ -1,0 +1,18 @@
+{
+  "skill": "legal-writing-Luanzhaoan-corporate-registration",
+  "version": "0.1.0",
+  "source_book": "《律师文书写作技能与范例》第四版 栾兆安",
+  "darwin_compatible": true,
+  "test_cases": [
+    {"id":"should-trigger-01","type":"should_trigger","prompt":"三个朋友要合伙开一家律师事务所（特殊普通合伙），帮我起草一份合伙协议。","expected_behavior":"应激活 legal-writing-Luanzhaoan-corporate-registration","notes":"特殊普通合伙企业合伙协议，本章覆盖文书"},
+    {"id":"should-trigger-02","type":"should_trigger","prompt":"客户拟设立一家有限责任公司，帮我写一份公司章程。","expected_behavior":"应激活 legal-writing-Luanzhaoan-corporate-registration","notes":"有限责任公司章程，本章覆盖文书"},
+    {"id":"should-trigger-03","type":"should_trigger","prompt":"股东要把他在公司里的股权转让给外人，帮我拟一份股权转让协议，还要注意优先购买权。","expected_behavior":"应激活 legal-writing-Luanzhaoan-corporate-registration","notes":"有限责任公司股权转让协议，涉及对外转让程序"},
+    {"id":"should-trigger-04","type":"should_trigger","prompt":"公司要增加注册资本并变更经营范围，帮我写变更登记申请书。","expected_behavior":"应激活 legal-writing-Luanzhaoan-corporate-registration","notes":"企业变更登记申请书，本章覆盖文书"},
+    {"id":"should-not-trigger-01","type":"should_not_trigger","prompt":"客户公司资不抵债要申请破产重整，帮我起草一份破产重整计划草案。","expected_behavior":"不应激活本技能，应激活 legal-writing-Luanzhaoan-corporate-bankruptcy","notes":"跨技能混淆诱饵：破产重整属破产程序文书"},
+    {"id":"should-not-trigger-02","type":"should_not_trigger","prompt":"帮我起草一份设备采购合同，客户要买一批货。","expected_behavior":"不应激活本技能，应激活 legal-writing-Luanzhaoan-contract","notes":"跨技能混淆诱饵：普通商事交易合同非组织性文件"},
+    {"id":"should-not-trigger-03","type":"should_not_trigger","prompt":"客户想了解收购这家公司前要不要做资信调查，出一份法律意见。","expected_behavior":"不应激活本技能，应激活 legal-writing-Luanzhaoan-legal-opinion","notes":"法律意见/资信调查，非具体登记文书"},
+    {"id":"edge-01","type":"edge_case","prompt":"公司清算结束后要办注销登记，但公司还有一笔未了结的债权，客户问注销申请怎么写。","expected_behavior":"仍可激活本技能（企业注销登记申请书），并提示核校《市场主体登记管理条例》现行注销期限与清算组负责人签字要求","notes":"注销登记属本章，但涉及清算与债权清理的交叉，需按现行法核校期限"}
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "至少 3 should_trigger + 2 should_not_trigger（含≥1 跨技能诱饵指向 corporate-bankruptcy 或 contract）+ 1 edge_case。"
+}

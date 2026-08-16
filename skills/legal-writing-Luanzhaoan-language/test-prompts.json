@@ -1,0 +1,52 @@
+{
+  "skill": "legal-writing-Luanzhaoan-language",
+  "version": "0.1.0",
+  "source_book": "《律师文书写作技能与范例》第四版 — 栾兆安",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "我起诉状的事实与理由写得太空了，帮我改得更有说服力",
+      "expected_behavior": "应激活 legal-writing-Luanzhaoan-language，给出事实-证据-法律对应与去空话的说理打磨",
+      "notes": "典型说理打磨场景"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "这段答辩表述是不是太情绪化了，有法律风险吗",
+      "expected_behavior": "应激活本技能，检查情绪化/侮辱性措辞并建议规范改写",
+      "notes": "表述规范检查"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "怎么把法律要件和本案事实对应起来做论证",
+      "expected_behavior": "应激活本技能，给出要件-事实对应论证结构",
+      "notes": "论证组织询问"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "民事起诉状整体结构怎么搭，首部正文尾部写什么",
+      "expected_behavior": "不应激活本技能（说理），应激活 legal-writing-Luanzhaoan-core-structure",
+      "notes": "跨技能混淆诱饵：结构交给 core-structure"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "帮我起草一份买卖合同，列出必备条款",
+      "expected_behavior": "不应激活本技能（说理），应激活 legal-writing-Luanzhaoan-contract",
+      "notes": "跨技能混淆诱饵：合同起草交给 contract"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "引用《民诉法》第119条，写法规范吗，这条现在还有效吗",
+      "expected_behavior": "可激活本技能提示引用规范，并强调查对现行有效法条（民诉法已多次修正）",
+      "notes": "边界：引用规范+法条时效提醒"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "至少 3 条 should_trigger + 2 条 should_not_trigger（含 core-structure、contract 跨技能诱饵）+ 1 条 edge_case。"
+}

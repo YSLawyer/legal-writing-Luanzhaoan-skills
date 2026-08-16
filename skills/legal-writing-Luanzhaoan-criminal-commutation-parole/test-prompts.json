@@ -1,0 +1,18 @@
+{
+  "skill": "legal-writing-Luanzhaoan-criminal-commutation-parole",
+  "version": "0.1.0",
+  "source_book": "《律师文书写作技能与范例》第四版 栾兆安",
+  "darwin_compatible": true,
+  "test_cases": [
+    {"id":"should-trigger-01","type":"should_trigger","prompt":"我的当事人在监狱服刑期间认真遵守监规、积极参加劳动，确有悔改表现，帮他写一份减刑申请书，引刑法第78条。","expected_behavior":"应激活 legal-writing-Luanzhaoan-criminal-commutation-parole","notes":"典型减刑申请，确有悔改表现"},
+    {"id":"should-trigger-02","type":"should_trigger","prompt":"当事人是无期徒刑，已实际执行13年以上，确有悔改表现且没有再犯罪危险，帮我写假释申请书，引刑法第81条。","expected_behavior":"应激活 legal-writing-Luanzhaoan-criminal-commutation-parole","notes":"无期徒刑假释，已执行13年以上"},
+    {"id":"should-trigger-03","type":"should_trigger","prompt":"当事人在服刑期间检举揭发他人重大犯罪线索查证属实，属重大立功，帮我写减刑申请书，把立功事实和余刑写清楚。","expected_behavior":"应激活 legal-writing-Luanzhaoan-criminal-commutation-parole","notes":"重大立功减刑，含立功事实与余刑"},
+    {"id":"should-trigger-04","type":"should_trigger","prompt":"有期徒刑罪犯已执行原判刑期二分之一以上，帮我写减刑申请书递交给监狱，写明已服刑期和剩余刑期。","expected_behavior":"应激活 legal-writing-Luanzhaoan-criminal-commutation-parole","notes":"有期徒刑减刑，写明已服刑期与余刑"},
+    {"id":"should-not-trigger-01","type":"should_not_trigger","prompt":"民事判决已经生效，对方拒不还钱，帮我写一份强制执行申请书。","expected_behavior":"不应激活本技能，应激活 legal-writing-Luanzhaoan-enforcement","notes":"跨技能诱饵：民事生效裁判执行 vs 刑事减刑假释"},
+    {"id":"should-not-trigger-02","type":"should_not_trigger","prompt":"对生效刑事判决的定罪量刑不服，帮我写刑事申诉状，请求法院再审改判。","expected_behavior":"不应激活本技能，应激活 legal-writing-Luanzhaoan-criminal-appeal-defense","notes":"跨技能诱饵：申诉属审级救济，非执行变更"},
+    {"id":"should-not-trigger-03","type":"should_not_trigger","prompt":"当事人刚被刑事拘留，家属想申请取保候审，帮我写取保候审申请书。","expected_behavior":"不应激活本技能，应激活 legal-writing-Luanzhaoan-criminal-procedure","notes":"跨技能诱饵：强制措施申请 vs 刑罚执行变更"},
+    {"id":"edge-01","type":"edge_case","prompt":"当事人被判处有期徒刑三年、宣告缓刑，缓刑考验期内有重大立功表现，想申请减刑并相应缩减缓刑考验期限。","expected_behavior":"可激活本技能，但须提示缓刑罪犯一般不适用减刑，仅在有重大立功表现时可参照刑法第78条申请并相应缩减缓刑考验期限，且核对现行减刑假释司法解释","notes":"边界情形：缓刑罪犯减刑属例外，须按重大立功路径并核现行法"}
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "至少 3 should_trigger + 2 should_not_trigger（含≥1 跨技能诱饵指向 enforcement）+ 1 edge_case。"
+}

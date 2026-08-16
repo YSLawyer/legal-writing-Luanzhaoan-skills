@@ -1,0 +1,59 @@
+{
+  "skill": "legal-writing-Luanzhaoan-appeal",
+  "version": "0.1.0",
+  "source_book": "《律师文书写作技能与范例》第四版 — 栾兆安",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "appeal-should-01",
+      "type": "should_trigger",
+      "prompt": "我刚收到一审法院的民事判决书，对事实认定和赔偿金额都不服，想向上级法院提起上诉，请帮我写一份民事上诉状，列明上诉请求和上诉理由。",
+      "expected_behavior": "触发 legal-writing-Luanzhaoan-appeal，生成二审民事上诉状草稿，含首部（标注原审诉讼地位、案号）、上诉请求、上诉理由（针对原审事实/法律错误反驳并引用法条）、尾部要素。",
+      "notes": "典型二审上诉状起草请求，针对未生效一审裁判。"
+    },
+    {
+      "id": "appeal-should-02",
+      "type": "should_trigger",
+      "prompt": "法院裁定驳回了我的管辖权异议，我不服这个裁定，要在10天内上诉，请求把案子移送有管辖权的法院，帮我起草上诉状。",
+      "expected_behavior": "触发 legal-writing-Luanzhaoan-appeal，使用对驳回管辖权异议裁定上诉的样式，上诉请求写明撤销原裁定并移送管辖。",
+      "notes": "针对可上诉裁定（管辖权异议）的上诉，属本技能范围。"
+    },
+    {
+      "id": "appeal-should-03",
+      "type": "should_trigger",
+      "prompt": "Please draft a civil notice of appeal (民事上诉状) for me — I want to appeal the first-instance judgment because the court applied the wrong law and the evidence was insufficient.",
+      "expected_behavior": "触发 legal-writing-Luanzhaoan-appeal，识别英文 trigger 'civil notice of appeal'/'appeal'，按中文上诉状结构起草。",
+      "notes": "英文触发信号测试，须匹配 appeal 类请求。"
+    },
+    {
+      "id": "appeal-should-04",
+      "type": "should_trigger",
+      "prompt": "一审判决后我觉得原审法院违反法定程序影响了裁判结果，准备通过原审法院提交上诉状，请帮我写上诉理由部分，重点讲程序违法。",
+      "expected_behavior": "触发 legal-writing-Luanzhaoan-appeal，围绕原审违反法定程序这一理由展开，并提示通过原审法院或其上一级法院提交。",
+      "notes": "上诉理由之一（程序违法），提交途径提示。"
+    },
+    {
+      "id": "appeal-should-not-01",
+      "type": "should_not_trigger",
+      "prompt": "我要去法院起诉对方欠我货款，请帮我写一份民事起诉状，写明诉讼请求和事实理由。",
+      "expected_behavior": "不触发 legal-writing-Luanzhaoan-appeal，应触发 legal-writing-Luanzhaoan-complaint（一审起诉状）。",
+      "notes": "跨技能混淆：一审起诉状 vs 上诉状，攻击对象不同。"
+    },
+    {
+      "id": "appeal-should-not-02",
+      "type": "should_not_trigger",
+      "prompt": "我的案子二审已经判了，判决已经生效，但我觉得判错了，想申请再审，请帮我写民事再审申请书。",
+      "expected_behavior": "不触发 legal-writing-Luanzhaoan-appeal，应触发 legal-writing-Luanzhaoan-retrial（生效裁判的审判监督程序）。",
+      "notes": "跨技能混淆：生效裁判走再审而非上诉，是 retrial 范畴。"
+    },
+    {
+      "id": "appeal-edge-01",
+      "type": "edge_case",
+      "prompt": "我只想知道对一审裁定不服的话，要在几天内上诉、上诉状交给哪一级法院，不打算现在写文书。",
+      "expected_behavior": "边界情形：倾向不触发起草类 appeal 技能，应转 legal-writing-Luanzhaoan-procedure-app 回答程序性问题（裁定10日、向原审法院上一级法院提出、须书面上诉状）。若触发 appeal，则仅作程序提示而不生成完整文书。",
+      "notes": "用户仅咨询上诉程序而非起草文书，属于 procedure-app 更匹配的边界场景。"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "测试覆盖二审上诉状起草（should_trigger）、与起诉状/再审申请书的跨技能区分（should_not_trigger）、以及'仅咨询程序不写文书'的边界（edge_case）。所有 should_not_trigger 必须正确路由到 complaint / retrial；edge_case 优先路由到 procedure-app。起草时需提示用户核对现行有效民诉法条文序号，禁止无脑套模板。"
+}

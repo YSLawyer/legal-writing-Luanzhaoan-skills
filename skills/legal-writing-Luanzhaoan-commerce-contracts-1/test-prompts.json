@@ -1,0 +1,66 @@
+{
+  "skill": "legal-writing-Luanzhaoan-commerce-contracts-1",
+  "version": "0.1.0",
+  "source_book": "《律师文书写作技能与范例》第四版 栾兆安",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "帮我起草一份钢材买卖合同，主要条款应该怎么设计？",
+      "expected_behavior": "应激活 legal-writing-Luanzhaoan-commerce-contracts-1",
+      "notes": "点名具体合同类型（买卖），属于本技能覆盖的 10 种之一。"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "借款合同里约定的利息和利率条款怎么写才合法？自然人之间借款呢？",
+      "expected_behavior": "应激活 legal-writing-Luanzhaoan-commerce-contracts-1",
+      "notes": "点名借款合同具体条款，命中借款类型。"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "租赁合同能不能约定承租人转租？转租条款怎么写？",
+      "expected_behavior": "应激活 legal-writing-Luanzhaoan-commerce-contracts-1",
+      "notes": "点名租赁合同具体条款（转租）。"
+    },
+    {
+      "id": "should-trigger-04",
+      "type": "should_trigger",
+      "prompt": "仓储合同里仓单应该怎么写，仓储费和损耗标准怎么约定？",
+      "expected_behavior": "应激活 legal-writing-Luanzhaoan-commerce-contracts-1",
+      "notes": "点名仓储合同具体条款。"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "帮我写个合同框架，先给我一个通用合同结构模板就行。",
+      "expected_behavior": "不应激活本技能，应激活 legal-writing-Luanzhaoan-contract",
+      "notes": "跨技能混淆诱饵：未指定具体合同类型，只求通用母板，归 contract。"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "帮我起草一份二手房房屋买卖合同，要写清楚过户和按揭贷款。",
+      "expected_behavior": "不应激活本技能，应激活 legal-writing-Luanzhaoan-real-estate",
+      "notes": "跨技能混淆诱饵：不动产房屋买卖，归 real-estate。"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "帮写一份建设工程合同，工程价款和工期条款怎么约定？",
+      "expected_behavior": "不应激活本技能，应激活 legal-writing-Luanzhaoan-commerce-contracts-2",
+      "notes": "跨技能混淆诱饵：建设工程合同不在本技能 10 种范围，归第二批。"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "帮我把一份已经写好的承揽合同草稿审一下，看必备条款有没有漏洞。",
+      "expected_behavior": "可激活本技能作为条款对照索引（结合 core-structure/language 审改），亦可路由 commerce-contracts-2 不涉及；合理判断：命中承揽类型，激活本技能提供条款要点对照审查。",
+      "notes": "边界模糊：审查而非起草，但类型明确属本技能范围，可用 A1 条款清单做对照。"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "包含 4 should_trigger + 3 should_not_trigger（其中 3 条跨技能诱饵分别指向 contract / real-estate / commerce-contracts-2）+ 1 edge_case，满足最低要求。"
+}

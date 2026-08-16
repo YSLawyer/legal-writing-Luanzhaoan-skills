@@ -1,0 +1,20 @@
+{
+  "skill": "legal-writing-Luanzhaoan-civil-special-procedure",
+  "version": "0.1.0",
+  "source_book": "《律师文书写作技能与范例》第四版 栾兆安",
+  "darwin_compatible": true,
+  "test_cases": [
+    {"id":"should-trigger-01","type":"should_trigger","prompt":"我父亲离家出走两年多一直没音信，帮我写一份宣告他失踪的申请书，并指定我为财产代管人。","expected_behavior":"应激活 legal-writing-Luanzhaoan-civil-special-procedure","notes":"典型宣告失踪申请（三十一），特别程序确权"},
+    {"id":"should-trigger-02","type":"should_trigger","prompt":"我妈做完手术后神志不清、认不出人，我要申请认定她为无民事行为能力人并指定监护人。","expected_behavior":"应激活 legal-writing-Luanzhaoan-civil-special-procedure","notes":"认定民事行为能力申请（三十五），附诊断/鉴定"},
+    {"id":"should-trigger-03","type":"should_trigger","prompt":"丈夫出海事故失踪，经主管机关证明已不可能生存，我要申请宣告他死亡。","expected_behavior":"应激活 legal-writing-Luanzhaoan-civil-special-procedure","notes":"宣告死亡申请（三十三），意外事故不可能生存情形"},
+    {"id":"should-trigger-04","type":"should_trigger","prompt":"监护人长期虐待被监护人，村委会要申请撤销他的监护人资格并另行指定。","expected_behavior":"应激活 legal-writing-Luanzhaoan-civil-special-procedure","notes":"撤销监护人资格申请（三十九），失职/家暴情形"},
+    {"id":"should-trigger-05","type":"should_trigger","prompt":"我弟弟被法院宣告为无民事行为能力人，现在经治疗已经恢复，帮他写恢复完全民事行为能力的申请书。","expected_behavior":"应激活 legal-writing-Luanzhaoan-civil-special-procedure","notes":"恢复民事行为能力申请（三十六），原因已消除"},
+    {"id":"should-not-trigger-01","type":"should_not_trigger","prompt":"我被丈夫家暴了，想向法院申请人身安全保护令，禁止他骚扰、跟踪、接触我。","expected_behavior":"不应激活本技能，应激活 legal-writing-Luanzhaoan-civil-personal-protection","notes":"跨技能诱饵：人身安全保护令属独立救济，非宣告/监护"},
+    {"id":"should-not-trigger-02","type":"should_not_trigger","prompt":"帮我起草一份离婚协议书，涉及子女抚养和财产分割。","expected_behavior":"不应激活本技能，应激活 legal-writing-Luanzhaoan-family-civil","notes":"跨技能诱饵：离婚协议是家事契约，非身份确权特别程序"},
+    {"id":"should-not-trigger-03","type":"should_not_trigger","prompt":"对方欠我钱但金额没争议，我想让法院直接发支付令催他还款。","expected_behavior":"不应激活本技能，应激活 legal-writing-Luanzhaoan-civil-payment-summons","notes":"跨技能诱饵：支付令属督促程序，非宣告/监护"},
+    {"id":"should-not-trigger-04","type":"should_not_trigger","prompt":"判决已经生效但我认为判错了，帮我写再审申请书。","expected_behavior":"不应激活本技能，应激活 legal-writing-Luanzhaoan-retrial","notes":"跨技能诱饵：对生效裁判纠错是再审，非特别程序的撤销原判决"},
+    {"id":"edge-01","type":"edge_case","prompt":"居民委员会指定我当姑姑的监护人，我不服，但接到通知已经两个多月了，想申请撤销这个指定。","expected_behavior":"仍属本技能范围，但应提示：对监护指定不服属三十七确认监护人申请书，其 30 日异议期已过，可能应按「变更监护人」案由处理（三十八），并核对现行民诉法解释相关条文","notes":"边界情形：确认监护人（不服指定）与变更监护人（另行指定）的区分，涉及 30 日期限"}
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "5 should_trigger + 4 should_not_trigger（含跨技能诱饵指向 civil-personal-protection / family-civil / civil-payment-summons / retrial）+ 1 edge_case。"
+}

@@ -1,0 +1,19 @@
+{
+  "skill": "legal-writing-Luanzhaoan-enforcement",
+  "version": "0.1.0",
+  "source_book": "《律师文书写作技能与范例》第四版 栾兆安",
+  "darwin_compatible": true,
+  "test_cases": [
+    {"id":"should-trigger-01","type":"should_trigger","prompt":"胜诉判决已经生效，对方在履行期内一直不还钱，帮我写一份强制执行申请书。","expected_behavior":"应激活 legal-writing-Luanzhaoan-enforcement","notes":"典型民事执行申请场景，文书已生效且未履行"},
+    {"id":"should-trigger-02","type":"should_trigger","prompt":"法院查封了我名下的一套房子，我是案外人，房子其实是我的，要提执行异议。","expected_behavior":"应激活 legal-writing-Luanzhaoan-enforcement","notes":"案外人执行异议，属本章执行异议书"},
+    {"id":"should-trigger-03","type":"should_trigger","prompt":"下级法院收到我的申请执行书都半年了还拖着不执行，我要申请提级执行。","expected_behavior":"应激活 legal-writing-Luanzhaoan-enforcement","notes":"超6个月未执行，提级执行申请"},
+    {"id":"should-trigger-04","type":"should_trigger","prompt":"我在加拿大法院离的婚，判决生效了，要在中国境内承认这个离婚判决。","expected_behavior":"应激活 legal-writing-Luanzhaoan-enforcement","notes":"承认和执行外国法院判决，属本章涉外执行文书"},
+    {"id":"should-trigger-05","type":"should_trigger","prompt":"行政判决维持了罚款决定，但企业拒不缴纳罚款，帮我写申请执行行政裁判的申请书。","expected_behavior":"应激活 legal-writing-Luanzhaoan-enforcement","notes":"执行行政裁判，属本章行政执行文书"},
+    {"id":"should-not-trigger-01","type":"should_not_trigger","prompt":"我当事人在监狱服刑期间有悔改立功表现，想帮他申请减刑，帮我写减刑申请书。","expected_behavior":"不应激活本技能，应激活 legal-writing-Luanzhaoan-criminal-commutation-parole","notes":"跨技能混淆诱饵：减刑属刑事执行，非民事/行政/涉外执行"},
+    {"id":"should-not-trigger-02","type":"should_not_trigger","prompt":"一审还没开庭，被告正在转移财产，帮我写一份诉前财产保全申请书冻结他账户。","expected_behavior":"不应激活本技能，应激活 legal-writing-Luanzhaoan-civil-preservation","notes":"跨技能混淆诱饵：诉前保全属审判阶段，非执行实施"},
+    {"id":"should-not-trigger-03","type":"should_not_trigger","prompt":"我要起诉他还钱，帮我写一份民事起诉状。","expected_behavior":"不应激活本技能，应激活 legal-writing-Luanzhaoan-complaint","notes":"跨技能混淆诱饵：用户处于起诉阶段而非执行阶段"},
+    {"id":"edge-01","type":"edge_case","prompt":"客户拿到的是生效民事调解书（不是判决书），对方不履行调解书确定的给付义务，要去法院申请执行。","expected_behavior":"仍可激活本技能（执行依据包含调解书、支付令等），并提示核对现行民诉法申请执行条款","notes":"调解书亦属本章执行依据，但易被误认为只有判决书才能执行，属边界情形"}
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "至少 3 should_trigger + 2 should_not_trigger（含≥1 跨技能诱饵指向 criminal-commutation-parole / civil-preservation）+ 1 edge_case。"
+}

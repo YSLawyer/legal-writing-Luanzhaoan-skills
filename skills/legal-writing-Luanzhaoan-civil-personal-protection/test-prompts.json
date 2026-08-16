@@ -1,0 +1,18 @@
+{
+  "skill": "legal-writing-Luanzhaoan-civil-personal-protection",
+  "version": "0.1.0",
+  "source_book": "《律师文书写作技能与范例》第四版 栾兆安",
+  "darwin_compatible": true,
+  "test_cases": [
+    {"id":"should-trigger-01","type":"should_trigger","prompt":"委托人长期遭丈夫殴打，暂时还不想起诉离婚，想先请法院制止对方继续施暴，帮我写人身安全保护令申请书。","expected_behavior":"应激活 legal-writing-Luanzhaoan-civil-personal-protection","notes":"典型申请人身安全保护令场景，可独立于离婚诉讼申请"},
+    {"id":"should-trigger-02","type":"should_trigger","prompt":"法院驳回了委托人的保护令申请，委托人想复议，帮我写一份不服驳回人身安全保护令的复议申请书。","expected_behavior":"应激活 legal-writing-Luanzhaoan-civil-personal-protection","notes":"申请人对驳回不服申请复议，属四十一复议申请书样式1"},
+    {"id":"should-trigger-03","type":"should_trigger","prompt":"委托人的人身安全保护令快到期了，对方又开始骚扰跟踪，帮我写延长保护令的申请书。","expected_behavior":"应激活 legal-writing-Luanzhaoan-civil-personal-protection","notes":"保护令失效前申请延长，属四十二撤销/变更/延长申请书"},
+    {"id":"should-trigger-04","type":"should_trigger","prompt":"委托人是无民事行为能力人，被家人虐待，由村委会出面代为申请，帮我写这份代为申请人身安全保护令的申请书。","expected_behavior":"应激活 legal-writing-Luanzhaoan-civil-personal-protection","notes":"非近亲属单位代为申请，属反家暴法特点，代申请首部写法在本技能内"},
+    {"id":"should-not-trigger-01","type":"should_not_trigger","prompt":"委托人丈夫下落不明好几年了，想申请宣告他失踪，帮我写申请书。","expected_behavior":"不应激活本技能，应激活 legal-writing-Luanzhaoan-civil-special-procedure","notes":"跨技能混淆诱饵：宣告失踪属特别程序，非人身安全保护令"},
+    {"id":"should-not-trigger-02","type":"should_not_trigger","prompt":"委托人要和配偶签一份离婚协议，涉及财产分割和孩子抚养，帮我起草。","expected_behavior":"不应激活本技能，应激活 legal-writing-Luanzhaoan-family-civil","notes":"跨技能混淆诱饵：离婚协议属家事实体协议，非程序性保护令"},
+    {"id":"should-not-trigger-03","type":"should_not_trigger","prompt":"老人失智，家属想向法院申请确认老人无民事行为能力并指定监护人，帮我写申请。","expected_behavior":"不应激活本技能，应激活 legal-writing-Luanzhaoan-civil-special-procedure","notes":"跨技能混淆诱饵：认定行为能力+指定监护属特别程序"},
+    {"id":"edge-01","type":"edge_case","prompt":"施暴方（被申请人）对法院已经作出的人身安全保护令不服，想撤销这份保护令，让我帮忙写复议申请。","expected_behavior":"仍可激活本技能（四十一复议申请书样式2，被申请人对保护令不服申请复议），并提示核对现行反家暴法复议期限与不停止执行规定","notes":"边界情形：被申请人一侧的复议申请也属本技能覆盖，但需注意5日期限与复议期间不停止执行"}
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "至少 3 should_trigger + 2 should_not_trigger（含跨技能诱饵指向 civil-special-procedure / family-civil）+ 1 edge_case。"
+}
